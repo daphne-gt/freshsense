@@ -154,8 +154,8 @@
       <tr class="total"><td colspan="3">Total</td><td>10&nbsp;901</td><td>2&nbsp;698</td></tr>
     </tbody>
   </table>
-  <p class="status-line"><sup>a</sup>Counts of the published dataset; <span class="todo">[MISSING: train counts
-  as loaded in our run]</span>. <sup>b</sup>Confirmed by the row sums of our confusion matrices (Fig.&nbsp;4).</p>
+  <p class="status-line"><sup>a</sup>Counts of the published dataset; 20&nbsp;% of the training folder is held out
+  for validation, and the per-class counts after this split were not recorded. <sup>b</sup>Confirmed by the row sums of our confusion matrices (Fig.&nbsp;4).</p>
 
   <figure class="wide">
     <img src="assets/figures/dataset_examples.jpg"alt="Four example images for each of the six classes">
@@ -228,9 +228,9 @@
   [&minus;1,&nbsp;1], EfficientNetB0 uses its built-in rescaling. Augmentation is also part of the model and is
   active only during training: random horizontal flips, rotations (factor 0.1, i.e. up to &plusmn;36°),
   zoom (&plusmn;10&nbsp;%) and brightness changes (factor 0.1), to improve robustness to the pose and lighting
-  of real kitchen photos. A validation subset of the training folder is used to monitor training
-  (<span class="todo">[MISSING: size of the validation split used in our run]</span>); the official test folder
-  is used only once, for the final evaluation.</p>
+  of real kitchen photos. 20&nbsp;% of the training folder (random seed 42) is held out
+  as a validation set to monitor training; the official test folder is used only once, for the final
+  evaluation.</p>
   <p><strong>Structured data.</strong> Categorical features are one-hot encoded and numeric features are passed
   through unchanged (tree models need no scaling). We use a stratified 80/20 train/test split
   (<span data-key="reg.n_train">4800</span> / <span data-key="reg.n_test">1200</span> rows, stratified by food
@@ -297,22 +297,23 @@
   three &ldquo;fresh&rdquo; classes, which is the value passed to the regressor.</p>
   <p><strong>Architecture and training.</strong> We remove the original 1000-class top of each backbone and add
   global average pooling, dropout (0.2) and a dense softmax layer. Training has two stages (Table&nbsp;III):
-  (1) the backbone is frozen and only the new head is trained for 10 epochs; (2) the last 30 layers of the
+  (1) the backbone is frozen and only the new head is trained for 10 epochs with Adam at a learning rate of
+  10<sup>&minus;3</sup>; (2) the last 30 layers of the
   backbone are unfrozen and fine-tuned for 5 more epochs with Adam at a small learning rate of
   10<sup>&minus;5</sup>, while the backbone&rsquo;s batch-normalisation layers stay in inference mode so that the
-  pre-trained statistics are not disturbed. The values in Table&nbsp;III were read from the saved models and the
-  training curves; values that were not recorded are marked as missing.</p>
+  pre-trained statistics are not disturbed. The values in Table&nbsp;III were read from the saved models, the training curves and
+  the training notebook settings reported by Clara.</p>
 
   <table class="ieee-table">
     <caption>Table III<br><span class="sc">CNN training configuration (both backbones)</span></caption>
     <tbody>
-      <tr><td>Input size / batch size</td><td>224&times;224&times;3 / <span class="todo">[MISSING]</span></td></tr>
+      <tr><td>Input size / batch size</td><td>224&times;224&times;3 / 32</td></tr>
       <tr><td>Augmentation (training only)</td><td>flip, rotation 0.1, zoom 0.1, brightness 0.1</td></tr>
       <tr><td>Head</td><td>GAP &rarr; Dropout 0.2 &rarr; Dense(6, softmax)</td></tr>
-      <tr><td>Stage 1 (frozen backbone)</td><td>10 epochs, Adam, lr <span class="todo">[MISSING]</span></td></tr>
+      <tr><td>Stage 1 (frozen backbone)</td><td>10 epochs, Adam, lr 1e-3</td></tr>
       <tr><td>Stage 2 (fine-tuning)</td><td>5 epochs, Adam, lr 1e-5; last 30 backbone layers<sup>*</sup></td></tr>
       <tr><td>Loss</td><td>sparse categorical cross-entropy</td></tr>
-      <tr><td>Training hardware / time</td><td><span class="todo">[MISSING]</span></td></tr>
+      <tr><td>Hardware</td><td>Google Colab, NVIDIA T4 GPU (training time not recorded)</td></tr>
     </tbody>
   </table>
   <p class="status-line"><sup>*</sup>MobileNetV2 from <code>block_13_project_BN</code> (layer 124 of 154),
@@ -567,7 +568,7 @@
     <li>scikit-learn [17] and XGBoost [10] &ndash; pipelines, grid search, metrics, regressors.</li>
     <li>pandas, NumPy, Matplotlib &ndash; data handling and figures.</li>
     <li>FastAPI [19], Uvicorn &ndash; REST back end; React [20] + Vite &ndash; front end.</li>
-    <li>Kaggle / Zenodo [3] and Mendeley Data [16] &ndash; datasets.</li>
+    <li>Kaggle / Zenodo [3] and Mendeley Data [16] &ndash; datasets; Google Colab (NVIDIA T4 GPU) &ndash; CNN training.</li>
     <li>IEEE conference template [21] &ndash; layout of this blog; GitHub &ndash; code and blog hosting.</li>
   </ul>
 </section>
@@ -607,8 +608,9 @@
   MobileNetV2 and measure on-device inference.</p>
   <p><strong>Lessons learned.</strong> Defining the interface between the two models early (the single number
   <i>P</i>(fresh)) let the team work in parallel, and keeping pre-processing and augmentation inside the saved
-  models avoided train/serve mismatches. We also learned to log every hyper-parameter during training: some of
-  ours had to be read back from the saved model files, and others (batch size, first learning rate) were lost.
+  models avoided train/serve mismatches. We also learned to log every hyper-parameter and the training time during the run: part of
+  our configuration had to be read back from the saved model files and the notebook, and the training time was
+  not recorded.
   Finally, testing the complete chain, not each model alone, exposed the contradiction between the two models
   that no single metric had shown. Being honest about the origin of each number &ndash; measured, simulated or
   placeholder &ndash; turned out to be as important as the numbers themselves.</p>
