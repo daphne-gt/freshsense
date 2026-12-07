@@ -13,10 +13,7 @@ python -m playwright install chromium
 
 ## 1. Clara - CNN  ✅ done (results imported on Dec 7)
 - [x] Real results in the blog (Table IV, Fig. 3–6), models in `models/`.
-- [ ] Commit the exact notebook used for the run (`notebooks/`), then remove the [MISSING] note in Section III-B.
-- [ ] Send the missing training facts so the yellow [MISSING] boxes can be filled: batch size, stage-1 learning
-      rate, validation split size, training hardware/time, train counts per class as loaded.
-- [ ] Confirm that `errors.png` (Fig. 6) comes from MobileNetV2.
+- [x] Training notebook committed: `notebooks/clara_cnn_training_run.ipynb` (all facts of Table III come from it).
 
 ## 2. Daphné - regression  ✅ done (measured on simulated data)
 

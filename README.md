@@ -10,7 +10,7 @@ Predictive Food Spoilage Detection and Smart Consumption Optimization — ITE351
 | Path | Owner | What |
 |------|-------|------|
 | `src/vision/` | Clara | MobileNetV2 / EfficientNetB0 transfer learning: `train.py`, `evaluate.py` (accuracy, precision, recall, F1, confusion matrix), `plots.py`, `predict.py` |
-| `notebooks/clara_cnn_training_colab.ipynb` | Clara | One-click GPU run on Colab |
+| `notebooks/clara_cnn_training_run.ipynb` | Clara | The Colab notebook (T4 GPU) that produced the CNN results, with outputs |
 | `src/tabular/` | Daphné | Simulated shelf-life dataset (`generate_dataset.py`) and RF / GB / XGBoost comparison (`train_regression.py`: MAE, RMSE, R²) |
 | `app/backend/` | Radu | FastAPI: `/api/analyze`, `/api/inventory`, `/api/recipes`; priority sorting + recipe recommender |
 | `app/frontend/` | Radu | React (Vite) UI: upload → freshness → days left → consume-first list → recipes |

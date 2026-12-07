@@ -154,8 +154,8 @@
       <tr class="total"><td colspan="3">Total</td><td>10&nbsp;901</td><td>2&nbsp;698</td></tr>
     </tbody>
   </table>
-  <p class="status-line"><sup>a</sup>Counts of the published dataset; 20&nbsp;% of the training folder is held out
-  for validation, and the per-class counts after this split were not recorded. <sup>b</sup>Confirmed by the row sums of our confusion matrices (Fig.&nbsp;4).</p>
+  <p class="status-line"><sup>a</sup>Confirmed by the output of our training notebook; 20&nbsp;% of this folder is held out
+  for validation (8&nbsp;721 training / 2&nbsp;180 validation images). <sup>b</sup>Confirmed by the row sums of our confusion matrices (Fig.&nbsp;4).</p>
 
   <figure class="wide">
     <img src="assets/figures/dataset_examples.jpg"alt="Four example images for each of the six classes">
@@ -229,7 +229,7 @@
   active only during training: random horizontal flips, rotations (factor 0.1, i.e. up to &plusmn;36°),
   zoom (&plusmn;10&nbsp;%) and brightness changes (factor 0.1), to improve robustness to the pose and lighting
   of real kitchen photos. 20&nbsp;% of the training folder (random seed 42) is held out
-  as a validation set to monitor training; the official test folder is used only once, for the final
+  as a validation set to monitor training (8&nbsp;721 training and 2&nbsp;180 validation images); the official test folder is used only once, for the final
   evaluation.</p>
   <p><strong>Structured data.</strong> Categorical features are one-hot encoded and numeric features are passed
   through unchanged (tree models need no scaling). We use a stratified 80/20 train/test split
@@ -301,8 +301,8 @@
   10<sup>&minus;3</sup>; (2) the last 30 layers of the
   backbone are unfrozen and fine-tuned for 5 more epochs with Adam at a small learning rate of
   10<sup>&minus;5</sup>, while the backbone&rsquo;s batch-normalisation layers stay in inference mode so that the
-  pre-trained statistics are not disturbed. The values in Table&nbsp;III were read from the saved models, the training curves and
-  the training notebook settings reported by Clara.</p>
+  pre-trained statistics are not disturbed. All values in Table&nbsp;III come from the training notebook and are consistent with the
+  saved models.</p>
 
   <table class="ieee-table">
     <caption>Table III<br><span class="sc">CNN training configuration (both backbones)</span></caption>
@@ -313,19 +313,20 @@
       <tr><td>Stage 1 (frozen backbone)</td><td>10 epochs, Adam, lr 1e-3</td></tr>
       <tr><td>Stage 2 (fine-tuning)</td><td>5 epochs, Adam, lr 1e-5; last 30 backbone layers<sup>*</sup></td></tr>
       <tr><td>Loss</td><td>sparse categorical cross-entropy</td></tr>
-      <tr><td>Hardware</td><td>Google Colab, NVIDIA T4 GPU (training time not recorded)</td></tr>
+      <tr><td>Hardware / training time</td><td>Google Colab, NVIDIA T4 GPU; 653&nbsp;s (MobileNetV2), 668&nbsp;s (EfficientNetB0)<sup>&Dagger;</sup></td></tr>
     </tbody>
   </table>
   <p class="status-line"><sup>*</sup>MobileNetV2 from <code>block_13_project_BN</code> (layer 124 of 154),
-  EfficientNetB0 from <code>block6d_expand_bn</code> (layer 208 of 238).</p>
+  EfficientNetB0 from <code>block6d_expand_bn</code> (layer 208 of 238).
+  <sup>&Dagger;</sup>Sum of the 15 epoch durations printed in the notebook (about 11 minutes per model).</p>
 
   <p><strong>Metrics.</strong> We report accuracy and the macro-averaged precision, recall and F1-score over the
   six classes (macro averaging gives every class the same weight despite the imbalance), per-class F1, the
   confusion matrix, and two derived metrics that matter for the application: the binary
   spoiled-vs-fresh scores and the food-recognition accuracy. For spoilage, <em>recall</em> on the spoiled class
   is the most important number: a spoiled item predicted as fresh is the worst error for the user.</p>
-  <p><strong>Code.</strong> The reported results were produced by Clara&rsquo;s training notebook
-  (<span class="todo">[MISSING: commit the exact notebook used for the run]</span>).
+  <p><strong>Code.</strong> The reported results were produced by Clara&rsquo;s Colab notebook
+  <code>notebooks/clara_cnn_training_run.ipynb</code> (cells 7&ndash;15, outputs kept).
   <code>src/vision/</code> implements the same configuration (<code>train.py</code>, <code>evaluate.py</code>,
   <code>predict.py</code>), and <code>scripts/import_clara_results.py</code> recomputes every metric of
   Table&nbsp;IV from the confusion matrices and checks it against the run&rsquo;s own summary file.</p>
@@ -415,8 +416,9 @@
   training accuracy throughout, which is expected because augmentation and dropout are active only during
   training. When fine-tuning starts, training accuracy drops sharply for one epoch (to about 0.90 for MobileNetV2)
   and the training loss spikes, while validation accuracy barely moves and training recovers within a few
-  epochs; we did not investigate the cause of this transient. Fine-tuning gave at most a small gain in validation
-  accuracy, which was already close to its maximum after stage&nbsp;1.</p>
+  epochs; we did not investigate the cause of this transient. Fine-tuning raised the final validation accuracy of
+  MobileNetV2 from 0.9927 to 0.9972 and left that of EfficientNetB0 unchanged at 0.9977: stage&nbsp;1 had already
+  done almost all the work.</p>
 
   <figure class="wide">
     <div class="pair">
@@ -445,7 +447,7 @@
   <figure>
     <img src="assets/figures/errors.jpg" alt="Eight misclassified test images with true and predicted labels">
     <figcaption>Fig. 6. Eight misclassified test images (&ldquo;vrai&rdquo; = true, &ldquo;prédit&rdquo; =
-    predicted). Their labels match the errors of MobileNetV2 in Fig.&nbsp;4 (8 of its 12 errors).</figcaption>
+    predicted). These are the first 8 of the 12 errors of MobileNetV2, the best model by macro F1.</figcaption>
   </figure>
 
   <p>The misclassified images (Fig.&nbsp;6) are informative. Green, unripe-looking oranges are taken for fresh
@@ -609,8 +611,8 @@
   <p><strong>Lessons learned.</strong> Defining the interface between the two models early (the single number
   <i>P</i>(fresh)) let the team work in parallel, and keeping pre-processing and augmentation inside the saved
   models avoided train/serve mismatches. We also learned to log every hyper-parameter and the training time during the run: part of
-  our configuration had to be read back from the saved model files and the notebook, and the training time was
-  not recorded.
+  our configuration and the training time had to be read back afterwards from the saved model files and the
+  notebook output.
   Finally, testing the complete chain, not each model alone, exposed the contradiction between the two models
   that no single metric had shown. Being honest about the origin of each number &ndash; measured, simulated or
   placeholder &ndash; turned out to be as important as the numbers themselves.</p>
