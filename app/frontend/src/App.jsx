@@ -72,6 +72,9 @@ function ResultCard({ r }) {
       </div>
       <p>P(fresh) = {(r.p_fresh * 100).toFixed(1)} % · confidence {(r.confidence * 100).toFixed(1)} %</p>
       <div className="days"><strong>{r.remaining_days}</strong> days of shelf life left</div>
+      {r.model_estimate_days !== undefined && (
+        <p className="small muted">Classified as spoiled, so the shelf-life estimate ({r.model_estimate_days} d) is overridden.</p>
+      )}
       <span className={`badge ${r.urgency.level}`}>{r.urgency.label}</span>
       <p className="muted">Vision: {r.vision_mode} · Shelf life: {r.shelf_life_mode}</p>
     </div>

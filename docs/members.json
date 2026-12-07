@@ -1,11 +1,27 @@
 {
-  "_help": "Fill in every field, then run: python scripts/update_blog.py  (placeholders in [brackets] are highlighted yellow in the blog until replaced)",
+  "_help": "Replace every [TO FILL ...] value, then run: python scripts/update_blog.py (placeholders stay highlighted in yellow until replaced)",
   "university": "Hanyang University",
   "video_url": "",
   "members": [
-    {"name": "Clara [Surname]",  "department": "[Department]", "email": "[email@hanyang.ac.kr]"},
-    {"name": "Daphné [Surname]", "department": "[Department]", "email": "[email@hanyang.ac.kr]"},
-    {"name": "Radu [Surname]",   "department": "[Department]", "email": "[email@hanyang.ac.kr]"},
-    {"name": "Sygne [Surname]",  "department": "[Department]", "email": "[email@hanyang.ac.kr]"}
+    {
+      "name": "Clara [TO FILL: surname]",
+      "department": "[TO FILL: department]",
+      "email": "[TO FILL: email]"
+    },
+    {
+      "name": "Daphné [TO FILL: surname]",
+      "department": "[TO FILL: department]",
+      "email": "[TO FILL: email]"
+    },
+    {
+      "name": "Radu [TO FILL: surname]",
+      "department": "[TO FILL: department]",
+      "email": "[TO FILL: email]"
+    },
+    {
+      "name": "Sygne [TO FILL: surname]",
+      "department": "[TO FILL: department]",
+      "email": "[TO FILL: email]"
+    }
   ]
 }

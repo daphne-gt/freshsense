@@ -1,7 +1,7 @@
 """Transfer-learning CNNs: MobileNetV2 and EfficientNetB0 (owner: Clara).
 
 Both backbones are pre-trained on ImageNet. We remove the original 1000-class
-top, add GlobalAveragePooling -> Dropout(0.3) -> Dense(n_classes, softmax) and
+top, add GlobalAveragePooling -> Dropout(0.2) -> Dense(n_classes, softmax) and
 train in two stages (frozen backbone, then fine-tuning of the top layers).
 """
 from __future__ import annotations
@@ -31,7 +31,7 @@ def build_model(arch: str, n_classes: int, img_size: int = config.IMG_SIZE, pret
         x = preprocess(x)
     x = backbone(x, training=False)  # keep BatchNorm in inference mode while fine-tuning
     x = tf.keras.layers.GlobalAveragePooling2D()(x)
-    x = tf.keras.layers.Dropout(0.3)(x)
+    x = tf.keras.layers.Dropout(0.2)(x)
     outputs = tf.keras.layers.Dense(n_classes, activation="softmax")(x)
     model = tf.keras.Model(inputs, outputs, name=f"freshsense_{arch}")
     return model, backbone

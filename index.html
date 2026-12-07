@@ -27,17 +27,17 @@
 
   <!-- AUTO:members  (generated from docs/members.json by scripts/update_blog.py) -->
   <div class="authors">
-    <div class="author"><span class="name"><span class="todo">Clara [Surname]</span></span><span><span class="todo">[Department]</span></span><span>Hanyang University</span><span><span class="todo">[email@hanyang.ac.kr]</span></span></div>
-    <div class="author"><span class="name"><span class="todo">Daphné [Surname]</span></span><span><span class="todo">[Department]</span></span><span>Hanyang University</span><span><span class="todo">[email@hanyang.ac.kr]</span></span></div>
-    <div class="author"><span class="name"><span class="todo">Radu [Surname]</span></span><span><span class="todo">[Department]</span></span><span>Hanyang University</span><span><span class="todo">[email@hanyang.ac.kr]</span></span></div>
-    <div class="author"><span class="name"><span class="todo">Sygne [Surname]</span></span><span><span class="todo">[Department]</span></span><span>Hanyang University</span><span><span class="todo">[email@hanyang.ac.kr]</span></span></div>
+    <div class="author"><span class="name"><span class="todo">Clara [TO FILL: surname]</span></span><span><span class="todo">[TO FILL: department]</span></span><span>Hanyang University</span><span><span class="todo">[TO FILL: email]</span></span></div>
+    <div class="author"><span class="name"><span class="todo">Daphné [TO FILL: surname]</span></span><span><span class="todo">[TO FILL: department]</span></span><span>Hanyang University</span><span><span class="todo">[TO FILL: email]</span></span></div>
+    <div class="author"><span class="name"><span class="todo">Radu [TO FILL: surname]</span></span><span><span class="todo">[TO FILL: department]</span></span><span>Hanyang University</span><span><span class="todo">[TO FILL: email]</span></span></div>
+    <div class="author"><span class="name"><span class="todo">Sygne [TO FILL: surname]</span></span><span><span class="todo">[TO FILL: department]</span></span><span>Hanyang University</span><span><span class="todo">[TO FILL: email]</span></span></div>
   </div>
   <!-- /AUTO:members -->
 
   <!-- AUTO:video -->
   <div class="video">
     <p><strong>Video presentation &amp; demo (YouTube, unlisted):</strong>
-      <a class="todo" href="https://youtu.be/VIDEO_ID">https://youtu.be/VIDEO_ID &mdash; link added after recording</a></p>
+      <a class="todo" href="https://youtu.be/VIDEO_ID">[TO FILL: YouTube link]</a></p>
   </div>
   <!-- /AUTO:video -->
 </header>
@@ -70,11 +70,15 @@
   convolutional neural network (MobileNetV2 and EfficientNetB0), (ii) estimates the remaining shelf life in days
   with tree-ensemble regression (Random Forest, Gradient Boosting and XGBoost) that combines the visual freshness
   score with storage conditions, and (iii) turns these predictions into a &ldquo;consume-first&rdquo; list and
-  recipe suggestions in a FastAPI&nbsp;+&nbsp;React web application. On our structured test set, XGBoost
-  reaches an MAE of <span data-key="reg.XGBoost.MAE">0.67</span>&nbsp;days and
-  R²&nbsp;=&nbsp;<span data-key="reg.XGBoost.R2">0.931</span>, more than three times lower error than a linear
-  baseline. We report every metric together with the nature of the data it comes from, so the reader can tell
-  measured, simulated and placeholder numbers apart.</p>
+  recipe suggestions in a FastAPI&nbsp;+&nbsp;React web application. On <span data-key="cnn.n_test">2&nbsp;698</span>
+  <em>real</em> test images, MobileNetV2 reaches <span data-key="cnn.mobilenetv2.accuracy">99.56%</span> accuracy
+  (macro F1 <span data-key="cnn.mobilenetv2.f1_macro">0.995</span>) and EfficientNetB0
+  <span data-key="cnn.efficientnetb0.accuracy">99.48%</span> (macro F1
+  <span data-key="cnn.efficientnetb0.f1_macro">0.995</span>); these scores are probably optimistic for real kitchen
+  photos. On a <em>simulated</em> shelf-life dataset, XGBoost reaches an MAE of
+  <span data-key="reg.XGBoost.MAE">0.67</span>&nbsp;days and R²&nbsp;=&nbsp;<span data-key="reg.XGBoost.R2">0.931</span>,
+  about three times lower error than a linear baseline. We report every metric together with the nature of the
+  data it comes from, so the reader can tell measured, simulated and placeholder numbers apart.</p>
   <p class="keywords"><strong><em>Index Terms</em>&mdash;</strong>food waste, computer vision, transfer learning,
   MobileNetV2, EfficientNet, shelf-life prediction, gradient boosting, XGBoost, recommender system.</p>
 </section>
@@ -133,14 +137,13 @@
   <h3 id="image-data">A. Image dataset: Fresh and rotten fruits</h3>
   <p>For the vision model we use the public dataset <em>Fruits fresh and rotten for classification</em> by
   S.&nbsp;R.&nbsp;Kalluri [3], distributed on Kaggle and archived on Zenodo. It contains photographs of apples,
-  bananas and oranges in two states, giving six classes (Table&nbsp;I). Images were taken on mostly plain
-  backgrounds with varying lighting, orientation and number of fruits per picture. The dataset ships with a
+  bananas and oranges in two states, giving six classes (Table&nbsp;I, Fig.&nbsp;1). The dataset ships with a
   fixed train/test split, which we keep so that our numbers are comparable with the literature [13], [14].
   The classes are moderately imbalanced: rotten apples and bananas are the largest classes.</p>
 
   <table class="ieee-table">
     <caption>Table I<br><span class="sc">Image dataset (Kalluri [3]) &ndash; number of images per class</span></caption>
-    <thead><tr><th>Class</th><th>Food</th><th>State</th><th>Train</th><th>Test</th></tr></thead>
+    <thead><tr><th>Class</th><th>Food</th><th>State</th><th>Train<sup>a</sup></th><th>Test<sup>b</sup></th></tr></thead>
     <tbody>
       <tr><td>freshapples</td><td>apple</td><td>fresh</td><td>1&nbsp;693</td><td>395</td></tr>
       <tr><td>freshbanana</td><td>banana</td><td>fresh</td><td>1&nbsp;581</td><td>381</td></tr>
@@ -151,7 +154,22 @@
       <tr class="total"><td colspan="3">Total</td><td>10&nbsp;901</td><td>2&nbsp;698</td></tr>
     </tbody>
   </table>
+  <p class="status-line"><sup>a</sup>Counts of the published dataset; <span class="todo">[MISSING: train counts
+  as loaded in our run]</span>. <sup>b</sup>Confirmed by the row sums of our confusion matrices (Fig.&nbsp;4).</p>
 
+  <figure class="wide">
+    <img src="assets/figures/dataset_examples.jpg"alt="Four example images for each of the six classes">
+    <figcaption>Fig. 1. Four example images per class (left: fresh apples, bananas, oranges; right: rotten
+    apples, bananas, oranges), from our run&rsquo;s dataset preview. Black rotated borders and fine &ldquo;salt-and-pepper&rdquo; dots are present in the source
+    images themselves: our own augmentation fills rotations by reflection and adds no noise.</figcaption>
+  </figure>
+
+  <p>Fig.&nbsp;1 reveals two properties that matter for the evaluation. Most images show a single fruit on a plain,
+  light background, which is easier than a real fridge shelf. Many images are also visibly <em>pre-augmented</em>
+  (rotated with black corners, artificial noise), which suggests that the dataset was enlarged with transformed
+  copies of the same photographs. If copies of one photograph appear in both the training and the test folder,
+  test accuracy overestimates performance on genuinely new photos. We did not check for such near-duplicates;
+  we treat this as a likely source of optimism in Section&nbsp;IV.</p>
   <p>Other datasets we considered are the Fruits-360 dataset (many varieties but only fresh fruit), a
   sixteen-class fresh/rotten dataset collected in Bangladeshi markets [16], and larger detection-oriented
   collections [15]. Kalluri&rsquo;s dataset was chosen because it is widely used, large enough for transfer
@@ -207,11 +225,12 @@
   <h3 id="preprocessing">C. Pre-processing and data splits</h3>
   <p><strong>Images.</strong> All images are resized to 224&times;224 pixels. Normalisation is done inside the
   model so that training and the web app share exactly the same code: MobileNetV2 inputs are scaled to
-  [&minus;1,&nbsp;1], EfficientNetB0 uses its built-in rescaling. During training only, we apply random
-  horizontal flips, rotations (&plusmn;8&nbsp;%), zoom (&plusmn;10&nbsp;%) and contrast changes (&plusmn;15&nbsp;%) to
-  improve robustness to the lighting and pose found in real kitchen photos. 15&nbsp;% of the training folder is
-  held out for validation (early stopping); the official test folder is used only once, for the final
-  evaluation.</p>
+  [&minus;1,&nbsp;1], EfficientNetB0 uses its built-in rescaling. Augmentation is also part of the model and is
+  active only during training: random horizontal flips, rotations (factor 0.1, i.e. up to &plusmn;36°),
+  zoom (&plusmn;10&nbsp;%) and brightness changes (factor 0.1), to improve robustness to the pose and lighting
+  of real kitchen photos. A validation subset of the training folder is used to monitor training
+  (<span class="todo">[MISSING: size of the validation split used in our run]</span>); the official test folder
+  is used only once, for the final evaluation.</p>
   <p><strong>Structured data.</strong> Categorical features are one-hot encoded and numeric features are passed
   through unchanged (tree models need no scaling). We use a stratified 80/20 train/test split
   (<span data-key="reg.n_train">4800</span> / <span data-key="reg.n_test">1200</span> rows, stratified by food
@@ -223,7 +242,7 @@
   <h2>III. Methodology</h2>
 
   <h3 id="architecture">A. System architecture</h3>
-  <p>Fig.&nbsp;1 shows the complete pipeline. A photo is sent from the React front end to the FastAPI back end.
+  <p>Fig.&nbsp;2 shows the complete pipeline. A photo is sent from the React front end to the FastAPI back end.
   The CNN returns the food type and the probability that the item is fresh, <i>P</i>(fresh). This probability,
   the food type and the storage information entered by the user form the feature vector of the shelf-life
   regressor. Finally, the recommendation module ranks the whole inventory and selects recipes.</p>
@@ -257,7 +276,7 @@
         <text x="365" y="140" font-size="11" fill="#555">FastAPI back end (REST: /api/analyze, /api/inventory, /api/recipes) &#183; React front end</text>
       </g>
     </svg>
-    <figcaption>Fig. 1. FreshSense architecture: the CNN output P(fresh) becomes an input feature of the shelf-life
+    <figcaption>Fig. 2. FreshSense architecture: the CNN output P(fresh) becomes an input feature of the shelf-life
     regressor, whose prediction drives the consume-first ranking and recipe suggestions.</figcaption>
   </figure>
 
@@ -265,46 +284,50 @@
   <p><strong>Choice of models.</strong> Training a deep CNN from scratch on ~11k images would over-fit, so we use
   <em>transfer learning</em>: a backbone pre-trained on ImageNet [6] already extracts generic colour, texture and
   shape features that transfer well to new tasks [7]. We compare two backbones designed for efficiency, because
-  the model should eventually run on a phone:</p>
+  a light model is easier to serve and could later run on a phone:</p>
   <ul>
     <li><strong>MobileNetV2</strong> [4] uses inverted residual blocks with linear bottlenecks and depth-wise
-    separable convolutions (&asymp;2.3&nbsp;M parameters with our head). It is the fast baseline.</li>
+    separable convolutions (<span data-key="cnn.mobilenetv2.params">2.27</span>&nbsp;M parameters with our head).</li>
     <li><strong>EfficientNetB0</strong> [5] scales depth, width and resolution jointly and adds
-    squeeze-and-excitation attention (&asymp;4.1&nbsp;M parameters). It is usually more accurate at a higher
-    inference cost.</li>
+    squeeze-and-excitation attention (<span data-key="cnn.efficientnetb0.params">4.06</span>&nbsp;M parameters).</li>
   </ul>
   <p><strong>One model, two answers.</strong> Instead of training separate networks for food type and freshness,
   we train one 6-way softmax classifier over the joint classes (e.g. <code>rottenbanana</code>). Food type and
   freshness are then read from the predicted class, and <i>P</i>(fresh) is the sum of the probabilities of the
   three &ldquo;fresh&rdquo; classes, which is the value passed to the regressor.</p>
   <p><strong>Architecture and training.</strong> We remove the original 1000-class top of each backbone and add
-  global average pooling, dropout (0.3) and a dense softmax layer. Training has two stages (Table&nbsp;III):
-  (1) the backbone is frozen and only the new head is trained with Adam (learning rate 10<sup>&minus;3</sup>);
-  (2) the upper part of the backbone is unfrozen and fine-tuned with a 100&times; smaller learning rate, while
-  batch-normalisation layers stay in inference mode to avoid destroying the pre-trained statistics. Early
-  stopping on the validation loss (patience 3) and learning-rate reduction on plateaus prevent over-fitting.</p>
+  global average pooling, dropout (0.2) and a dense softmax layer. Training has two stages (Table&nbsp;III):
+  (1) the backbone is frozen and only the new head is trained for 10 epochs; (2) the last 30 layers of the
+  backbone are unfrozen and fine-tuned for 5 more epochs with Adam at a small learning rate of
+  10<sup>&minus;5</sup>, while the backbone&rsquo;s batch-normalisation layers stay in inference mode so that the
+  pre-trained statistics are not disturbed. The values in Table&nbsp;III were read from the saved models and the
+  training curves; values that were not recorded are marked as missing.</p>
 
   <table class="ieee-table">
-    <caption>Table III<br><span class="sc">CNN training configuration</span></caption>
+    <caption>Table III<br><span class="sc">CNN training configuration (both backbones)</span></caption>
     <tbody>
-      <tr><td>Input size / batch</td><td>224&times;224&times;3 / 32</td></tr>
-      <tr><td>Head</td><td>GAP &rarr; Dropout 0.3 &rarr; Dense(6, softmax)</td></tr>
-      <tr><td>Stage 1 (frozen backbone)</td><td>8 epochs, Adam, lr 1e-3</td></tr>
-      <tr><td>Stage 2 (fine-tuning)</td><td>6 epochs, lr 1e-5; layers &ge;100 (MobileNetV2), &ge;180 (EffNetB0)</td></tr>
+      <tr><td>Input size / batch size</td><td>224&times;224&times;3 / <span class="todo">[MISSING]</span></td></tr>
+      <tr><td>Augmentation (training only)</td><td>flip, rotation 0.1, zoom 0.1, brightness 0.1</td></tr>
+      <tr><td>Head</td><td>GAP &rarr; Dropout 0.2 &rarr; Dense(6, softmax)</td></tr>
+      <tr><td>Stage 1 (frozen backbone)</td><td>10 epochs, Adam, lr <span class="todo">[MISSING]</span></td></tr>
+      <tr><td>Stage 2 (fine-tuning)</td><td>5 epochs, Adam, lr 1e-5; last 30 backbone layers<sup>*</sup></td></tr>
       <tr><td>Loss</td><td>sparse categorical cross-entropy</td></tr>
-      <tr><td>Regularisation</td><td>augmentation, dropout, early stopping</td></tr>
+      <tr><td>Training hardware / time</td><td><span class="todo">[MISSING]</span></td></tr>
     </tbody>
   </table>
+  <p class="status-line"><sup>*</sup>MobileNetV2 from <code>block_13_project_BN</code> (layer 124 of 154),
+  EfficientNetB0 from <code>block6d_expand_bn</code> (layer 208 of 238).</p>
 
   <p><strong>Metrics.</strong> We report accuracy and the macro-averaged precision, recall and F1-score over the
   six classes (macro averaging gives every class the same weight despite the imbalance), per-class F1, the
   confusion matrix, and two derived metrics that matter for the application: the binary
   spoiled-vs-fresh scores and the food-recognition accuracy. For spoilage, <em>recall</em> on the spoiled class
   is the most important number: a spoiled item predicted as fresh is the worst error for the user.</p>
-  <p><strong>Code.</strong> <code>src/vision/train.py</code> (two-stage training),
-  <code>evaluate.py</code> (metrics &rarr; JSON), <code>plots.py</code> (figures) and <code>predict.py</code>
-  (single-image inference used by the API). A Colab notebook (<code>notebooks/</code>) runs the full experiment
-  on a free GPU.</p>
+  <p><strong>Code.</strong> The reported results were produced by Clara&rsquo;s training notebook
+  (<span class="todo">[MISSING: commit the exact notebook used for the run]</span>).
+  <code>src/vision/</code> implements the same configuration (<code>train.py</code>, <code>evaluate.py</code>,
+  <code>predict.py</code>), and <code>scripts/import_clara_results.py</code> recomputes every metric of
+  Table&nbsp;IV from the confusion matrices and checks it against the run&rsquo;s own summary file.</p>
 
   <h3 id="regression">C. Shelf-life prediction (regression)</h3>
   <p>Remaining shelf life is a continuous target that depends on interactions between features (the effect of
@@ -334,14 +357,17 @@
   clearly labelled colour heuristic so that the interface can still be demonstrated; the mode is shown in
   every response and in the UI.</p>
   <p><strong>Consume-first priority.</strong> Each item is placed in an urgency bucket &ndash; <em>check/discard</em>
-  (classified spoiled and &lt;&nbsp;0.5 days left), <em>eat today</em> (&le;&nbsp;1 day), <em>eat within 3 days</em>,
-  <em>fresh</em> &ndash; and the inventory is sorted by bucket, then by remaining days, then by <i>P</i>(fresh).</p>
+  (classified spoiled by the CNN), <em>eat today</em> (&le;&nbsp;1 day), <em>eat within 3 days</em>,
+  <em>fresh</em> &ndash; and the inventory is sorted by bucket, then by remaining days, then by <i>P</i>(fresh).
+  <strong>Safety rule:</strong> when the CNN classifies an item as spoiled, its displayed shelf life is set to
+  0&nbsp;days and the regressor&rsquo;s estimate is only shown as overridden. We added this rule after the
+  end-to-end test of Section&nbsp;IV-C.</p>
   <p><strong>Recipe suggestion.</strong> A small content-based recommender scores each recipe of a curated list by
   the urgency of the inventory items it uses (weight 3 for <em>eat today</em>, 2 for <em>soon</em>, 1 otherwise) plus a
   bonus for ingredient coverage. Spoiled items are never suggested. Recipes that &ldquo;rescue&rdquo; urgent
   items therefore come first, and the missing ingredients are listed.</p>
   <p><strong>Front end.</strong> A React single-page application (built with Vite) provides the upload form,
-  the result card, the prioritised inventory table and the recipe list (Fig.&nbsp;8).</p>
+  the result card, the prioritised inventory table and the recipe list (Fig.&nbsp;10).</p>
 </section>
 
 <!-- =============================== IV =============================== -->
@@ -349,54 +375,90 @@
   <h2>IV. Evaluation &amp; Analysis</h2>
 
   <h3 id="cnn-results">A. Freshness classification (CNN)</h3>
-  <p class="status-line"><span data-key="cnn.flag"><span class="sample-badge">SAMPLE</span> The CNN numbers and Fig. 2&ndash;4 are illustrative placeholders that show the layout; they are replaced automatically after the real training run (<code>python scripts/update_blog.py</code>).</span></p>
+  <p class="status-line"><span data-key="cnn.flag"><span class="real-badge">MEASURED</span> Real images: our training run, evaluated once on the Kalluri test split (2&nbsp;698 images). Latency was measured separately (see Table IV note).</span></p>
 
   <!-- AUTO:cnn_table -->
-  <table class="ieee-table"><caption>Table IV<br><span class="sc">Test-set results of the CNN classifiers (n = 2698) &ndash; SAMPLE VALUES</span></caption>
+  <table class="ieee-table"><caption>Table IV<br><span class="sc">Test-set results of the CNN classifiers (n = 2&nbsp;698 real images)</span></caption>
     <thead><tr><th>Metric</th><th>MobileNetV2</th><th>EfficientNetB0</th></tr></thead>
-    <tbody><tr><td>Accuracy</td><td class="">97.9%</td><td class="best">98.4%</td></tr><tr><td>Precision (macro)</td><td class="">97.7%</td><td class="best">98.3%</td></tr><tr><td>Recall (macro)</td><td class="">97.8%</td><td class="best">98.3%</td></tr><tr><td>F1-score (macro)</td><td class="">0.978</td><td class="best">0.983</td></tr><tr><td>Spoiled recall (binary)</td><td class="">98.0%</td><td class="best">98.6%</td></tr><tr><td>Spoiled F1 (binary)</td><td class="">0.982</td><td class="best">0.989</td></tr><tr><td>Food recognition acc.</td><td class="">99.4%</td><td class="best">99.6%</td></tr><tr><td>Parameters (M)</td><td class="best">2.27</td><td class="">4.06</td></tr><tr><td>Latency (ms / image)</td><td class="best">18</td><td class="">31</td></tr></tbody></table>
+    <tbody><tr><td>Accuracy</td><td class="best">99.56%</td><td class="">99.48%</td></tr><tr><td>Precision (macro)</td><td class="best">0.995</td><td class="">0.995</td></tr><tr><td>Recall (macro)</td><td class="best">0.996</td><td class="">0.995</td></tr><tr><td>F1-score (macro)</td><td class="best">0.995</td><td class="">0.995</td></tr><tr><td>Misclassified images</td><td class="best">12</td><td class="">14</td></tr><tr><td>Spoiled recall (binary)</td><td class="">99.61%</td><td class="best">99.74%</td></tr><tr><td>Spoiled &rarr; predicted fresh</td><td class="">6</td><td class="best">4</td></tr><tr><td>Fresh &rarr; predicted spoiled</td><td class="best">1</td><td class="">4</td></tr><tr><td>Food recognition acc.</td><td class="best">99.78%</td><td class="best">99.78%</td></tr><tr><td>Parameters (M)</td><td class="best">2.27</td><td class="">4.06</td></tr><tr><td>CPU latency (ms/image)<sup>&dagger;</sup></td><td class="best">129</td><td class="">236</td></tr></tbody></table>
+  <p class="status-line"><sup>&dagger;</sup>Batch of 1 image, mean of 50 calls after warm-up, measured on our CPU (2 cores, test container) &ndash; not the training hardware and not a phone; use it only to compare the two models.</p>
   <!-- /AUTO:cnn_table -->
 
-  <p>Table&nbsp;IV summarises the test-set results. Both backbones separate the six classes very well;
-  EfficientNetB0 reaches a macro F1 of <span data-key="cnn.efficientnetb0.f1_macro">0.983</span> against
-  <span data-key="cnn.mobilenetv2.f1_macro">0.978</span> for MobileNetV2, at the price of
-  <span data-key="cnn.param_ratio">1.8</span>&times; more parameters and a slower inference
-  (<span data-key="cnn.efficientnetb0.latency">31</span> vs. <span data-key="cnn.mobilenetv2.latency">18</span>&nbsp;ms
-  per image). Recognising <em>which</em> fruit is in the image is almost solved
-  (<span data-key="cnn.best.food_acc">99.6%</span> food-recognition accuracy); nearly all remaining errors are
-  freshness confusions within the same fruit, which are visible as the off-diagonal cells between
-  &ldquo;F-&rdquo; and &ldquo;S-&rdquo; versions of a fruit in the confusion matrix (Fig.&nbsp;3). For the
-  user-relevant binary task, the spoiled class is detected with a recall of
-  <span data-key="cnn.best.spoiled_recall">98.6%</span>.</p>
+  <p><strong>Overall results.</strong> Table&nbsp;IV shows that both backbones classify the six classes almost
+  perfectly on the test split. MobileNetV2 misclassifies <span data-key="cnn.mobilenetv2.errors">12</span>
+  of the <span data-key="cnn.n_test">2&nbsp;698</span> images (accuracy <span data-key="cnn.mobilenetv2.accuracy">99.56%</span>)
+  and EfficientNetB0 <span data-key="cnn.efficientnetb0.errors">14</span>
+  (<span data-key="cnn.efficientnetb0.accuracy">99.48%</span>). A difference of two images is far too small to call
+  either model better. The two models make different trade-offs on the user-relevant binary task:
+  EfficientNetB0 lets <span data-key="cnn.efficientnetb0.fn">4</span> spoiled items through as fresh
+  (spoiled recall <span data-key="cnn.efficientnetb0.spoiled_recall">99.74%</span>) but raises
+  <span data-key="cnn.efficientnetb0.fp">4</span> false alarms on fresh fruit, whereas MobileNetV2 misses
+  <span data-key="cnn.mobilenetv2.fn">6</span> spoiled items
+  (<span data-key="cnn.mobilenetv2.spoiled_recall">99.61%</span>) with only
+  <span data-key="cnn.mobilenetv2.fp">1</span> false alarm. EfficientNetB0 has
+  <span data-key="cnn.param_ratio">1.8</span>&times; more parameters and was
+  <span data-key="cnn.latency_ratio">1.8</span>&times; slower per image in our CPU measurement.</p>
 
-  <figure>
-    <img src="assets/figures/cnn_training_curves.png" alt="Training and validation accuracy per epoch for both CNNs">
-    <figcaption>Fig. 2. Training (dashed) and validation (solid) accuracy. The dotted line marks the start of
-    fine-tuning, which gives a final gain of about one point.</figcaption>
+  <figure class="wide">
+    <div class="pair">
+      <img src="assets/figures/curves_mobilenetv2.png" alt="Accuracy and loss curves of MobileNetV2">
+      <img src="assets/figures/curves_efficientnetb0.png" alt="Accuracy and loss curves of EfficientNetB0">
+    </div>
+    <figcaption>Fig. 3. Training (blue) and validation (orange) accuracy and loss per epoch for MobileNetV2 (left)
+    and EfficientNetB0 (right); the dashed line marks the start of fine-tuning (&ldquo;début fine-tuning&rdquo;).
+    Epochs are counted from 0.</figcaption>
   </figure>
 
-  <figure>
-    <img src="assets/figures/cnn_confusion_matrix.png" alt="Confusion matrix of the best CNN on the test set">
-    <figcaption>Fig. 3. Confusion matrix of the best CNN on the test set (counts; colour = row-normalised
-    recall). F = fresh, S = spoiled.</figcaption>
+  <p><strong>Training dynamics.</strong> Validation accuracy is already above 0.97 after the first epoch for both
+  backbones (Fig.&nbsp;3): frozen ImageNet features alone almost solve the task. Validation accuracy stays above
+  training accuracy throughout, which is expected because augmentation and dropout are active only during
+  training. When fine-tuning starts, training accuracy drops sharply for one epoch (to about 0.90 for MobileNetV2)
+  and the training loss spikes, while validation accuracy barely moves and training recovers within a few
+  epochs; we did not investigate the cause of this transient. Fine-tuning gave at most a small gain in validation
+  accuracy, which was already close to its maximum after stage&nbsp;1.</p>
+
+  <figure class="wide">
+    <div class="pair">
+      <img src="assets/figures/confusion_mobilenetv2.png" alt="Confusion matrix of MobileNetV2 on the test set">
+      <img src="assets/figures/confusion_efficientnetb0.png" alt="Confusion matrix of EfficientNetB0 on the test set">
+    </div>
+    <figcaption>Fig. 4. Confusion matrices on the 2&nbsp;698 test images: MobileNetV2 (left), EfficientNetB0 (right).
+    Rows are true classes, columns predicted classes.</figcaption>
   </figure>
 
   <figure>
     <img src="assets/figures/cnn_arch_comparison.png" alt="Per-class F1-score of MobileNetV2 and EfficientNetB0">
-    <!-- VERIFY: hardest class -->
-    <figcaption>Fig. 4. Per-class F1 of both architectures. Oranges are the hardest fruit: early mould on an
-    orange is small and similar in colour to the peel.</figcaption>
+    <figcaption>Fig. 5. Per-class F1 of both architectures, computed from the confusion matrices of Fig.&nbsp;4
+    (F = fresh, S = spoiled; note the y-axis starts at 0.96).</figcaption>
   </figure>
 
-  <!-- VERIFY after the real CNN run: the qualitative claims in this paragraph, Fig. 2 and Fig. 4 captions were written from the SAMPLE results -->
-  <p><strong>Analysis.</strong> Three observations guide our design. First, transfer learning converges in a few
-  epochs (Fig.&nbsp;2): the frozen ImageNet features alone already give high accuracy, and fine-tuning mostly
-  sharpens the decision between early-stage rot and healthy skin. Second, the small gap between training and
-  validation curves shows that augmentation and dropout keep over-fitting under control. Third, because
-  EfficientNetB0&rsquo;s advantage is small while MobileNetV2 is faster and lighter, we deploy MobileNetV2 in the
-  application, which matters for a future on-device version. A limitation is that the dataset images are
-  cleaner than real fridge photos (plain background, one type of fruit per image), so real-world accuracy will
-  be lower; we discuss this in Section&nbsp;VI.</p>
+  <p><strong>Where the errors are.</strong> Bananas are classified perfectly by both models (F1&nbsp;=&nbsp;1.000 for
+  fresh and rotten bananas, Fig.&nbsp;5): every error involves apples and oranges. Contrary to our expectation,
+  not all errors are freshness confusions. For each model, <span data-key="cnn.mobilenetv2.wrong_food">6</span>
+  errors confuse the <em>fruit</em> (apple&nbsp;&harr;&nbsp;orange), giving a food-recognition accuracy of
+  <span data-key="cnn.mobilenetv2.food_acc">99.78%</span>; the remaining ones confuse freshness within the same
+  fruit or both labels at once. The lowest per-class F1 is fresh apples for MobileNetV2 (it absorbs seven wrong
+  predictions: two fresh oranges, four rotten apples and one rotten orange) and rotten oranges for EfficientNetB0
+  (Fig.&nbsp;4).</p>
+
+  <figure>
+    <img src="assets/figures/errors.jpg" alt="Eight misclassified test images with true and predicted labels">
+    <figcaption>Fig. 6. Eight misclassified test images (&ldquo;vrai&rdquo; = true, &ldquo;prédit&rdquo; =
+    predicted). Their labels match the errors of MobileNetV2 in Fig.&nbsp;4 (8 of its 12 errors).</figcaption>
+  </figure>
+
+  <p>The misclassified images (Fig.&nbsp;6) are informative. Green, unripe-looking oranges are taken for fresh
+  apples; a fresh orange that has been partly peeled is called rotten, an image whose label is arguably ambiguous;
+  and, most importantly for the user, rotten apples with only one or two small brown spots, or with soft
+  discoloured patches, are called fresh. This last case is the dangerous one and it is exactly the early stage
+  of spoilage that a user would most need help with.</p>
+  <p><strong>Interpretation and model choice.</strong> Scores above 99&nbsp;% should be read with care. The
+  images show one fruit on a clean background, and the visible pre-augmented copies (Section&nbsp;II-A) may have
+  put near-duplicates of training photos into the test folder. We therefore expect lower accuracy on new kitchen
+  photos; measuring it requires a new, independently collected test set. Because both models are equally accurate
+  here, we deploy MobileNetV2 in the application: it is smaller and faster, and it raises fewer false alarms, at
+  the cost of two more missed spoiled items than EfficientNetB0 on this test set. The application can switch to
+  EfficientNetB0 through a configuration variable if missed spoilage is judged more costly.</p>
 
   <h3 id="reg-results">B. Shelf-life prediction (regression)</h3>
   <p class="status-line"><span data-key="reg.flag"><span class="real-badge">MEASURED</span> Real run of <code>src/tabular/train_regression.py</code> on the <strong>simulated</strong> dataset of Section II-B.</span></p>
@@ -410,64 +472,68 @@
 
   <p>Table&nbsp;V compares the models. All three ensembles strongly outperform the linear baseline
   (MAE <span data-key="reg.Linear Regression (baseline).MAE">2.10</span>&nbsp;days,
-  R²&nbsp;=&nbsp;<span data-key="reg.Linear Regression (baseline).R2">0.651</span>), confirming that decay is highly
-  non-linear: the exponential effect of temperature and the food-specific behaviour cannot be expressed as a
-  weighted sum. <strong><span data-key="reg.best">XGBoost</span></strong> is the best model with an MAE of
-  <span data-key="reg.XGBoost.MAE">0.67</span>&nbsp;days, RMSE <span data-key="reg.XGBoost.RMSE">1.38</span>&nbsp;days and
-  R²&nbsp;=&nbsp;<span data-key="reg.XGBoost.R2">0.931</span>; Gradient Boosting is close behind
+  R²&nbsp;=&nbsp;<span data-key="reg.Linear Regression (baseline).R2">0.651</span>), confirming that the simulated
+  decay is highly non-linear: the exponential effect of temperature and the food-specific behaviour cannot be
+  expressed as a weighted sum. <strong><span data-key="reg.best">XGBoost</span></strong> is the best model with an
+  MAE of <span data-key="reg.XGBoost.MAE">0.67</span>&nbsp;days, RMSE <span data-key="reg.XGBoost.RMSE">1.38</span>&nbsp;days
+  and R²&nbsp;=&nbsp;<span data-key="reg.XGBoost.R2">0.931</span>; Gradient Boosting is close behind
   (MAE <span data-key="reg.Gradient Boosting.MAE">0.74</span>) and Random Forest is third
-  (MAE <span data-key="reg.Random Forest.MAE">0.82</span>). Boosting wins because it fits the residual structure
-  step by step, whereas the averaging of bagged trees smooths the sharp changes around zero remaining days.
-  XGBoost was also the fastest to tune (<span data-key="reg.XGBoost.time">6</span>&nbsp;s vs.
-  <span data-key="reg.Gradient Boosting.time">46</span>&nbsp;s for scikit-learn&rsquo;s Gradient Boosting) thanks to its
-  histogram-based splits. The cross-validation MAE is close to the test MAE for every model, so the ranking is
-  stable and not due to a lucky split.</p>
+  (MAE <span data-key="reg.Random Forest.MAE">0.82</span>). A likely explanation is that boosting fits the
+  residual structure step by step, whereas averaging bagged trees smooths the sharp changes around zero remaining
+  days. XGBoost was also the fastest to tune (<span data-key="reg.XGBoost.time">6</span>&nbsp;s, against
+  <span data-key="reg.Random Forest.time">31</span>&nbsp;s for Random Forest and
+  <span data-key="reg.Gradient Boosting.time">46</span>&nbsp;s for scikit-learn&rsquo;s Gradient Boosting). The
+  cross-validation MAE is close to the test MAE for every model, so the ranking does not depend on a lucky split.</p>
 
   <figure>
     <img src="assets/figures/reg_model_comparison.png" alt="MAE and RMSE of the three ensemble regressors">
-    <figcaption>Fig. 5. Test MAE and RMSE (days) of the three ensemble regressors.</figcaption>
+    <figcaption>Fig. 7. Test MAE and RMSE (days) of the three ensemble regressors (simulated data).</figcaption>
   </figure>
 
   <figure>
     <img src="assets/figures/reg_pred_vs_actual.png" alt="Predicted versus actual remaining shelf life for the best model">
-    <figcaption>Fig. 6. Predicted vs. actual remaining shelf life for the best model. Errors grow with the
-    remaining life of the item.</figcaption>
+    <figcaption>Fig. 8. Predicted vs. actual remaining shelf life for the best model (simulated data). Errors grow
+    with the remaining life of the item.</figcaption>
   </figure>
 
-  <p>Fig.&nbsp;6 shows that errors are small for items close to the end of their life &ndash; exactly the items
+  <p>Fig.&nbsp;8 shows that errors are small for items close to the end of their life &ndash; exactly the items
   the application has to rank correctly &ndash; and larger for long-life foods. This is confirmed per food: the
   MAE is only <span data-key="reg.food.strawberry">0.18</span>&nbsp;days for strawberries but
   <span data-key="reg.food.apple">1.53</span>&nbsp;days for apples, whose total life is several weeks. RMSE is about
-  twice the MAE, which means a minority of items carries most of the error. In practice, a one-day error on an
-  apple with three weeks left does not change the user&rsquo;s decision, while the urgent items are predicted
-  precisely.</p>
+  twice the MAE, which means a minority of items carries most of the error.</p>
 
   <figure>
     <img src="assets/figures/reg_feature_importance.png" alt="Permutation feature importance of the best regressor">
-    <figcaption>Fig. 7. Permutation importance: increase in test MAE (days) when a feature is shuffled.</figcaption>
+    <figcaption>Fig. 9. Permutation importance: increase in test MAE (days) when a feature is shuffled.</figcaption>
   </figure>
 
-  <p>The permutation importance (Fig.&nbsp;7) shows that the food type and the visual freshness score from the
-  CNN are the two most informative features, followed by temperature and the time since purchase. This
-  justifies the central design choice of FreshSense: <em>the image model makes the shelf-life model better</em>.
-  The visual score summarises the item&rsquo;s past (how much of its life is already consumed), and the storage
-  features describe its future (how fast the rest will go). Packaging and bruising matter less in our data,
-  partly because they affect fewer items.</p>
+  <p>The permutation importance (Fig.&nbsp;9) ranks the food type and the visual freshness score first, followed
+  by temperature and the time since purchase. In this dataset the visual score is <em>simulated</em> from the
+  fraction of life already consumed, so the result shows that the regressor can exploit such a signal, not yet that
+  the real CNN output improves real predictions. Packaging and bruising matter least; in the generator their
+  effect is smaller and bruising concerns only 15&nbsp;% of the items.</p>
 
   <h3 id="app-results">C. End-to-end demonstration</h3>
-  <p>The application was tested end to end with automated API tests (<code>tests/test_api.py</code>: upload
-  &rarr; prediction &rarr; inventory ordering &rarr; recipes) and manually in the browser. A full
-  <code>/api/analyze</code> call (image decoding, CNN, regression, ranking) returns in well under a second on a
-  laptop CPU. Fig.&nbsp;8 shows the interface: the result card, the consume-first table in which a spoiled banana
-  and items that must be eaten today come first, and recipe suggestions (fruit salad, smoothie) that use the most
-  urgent ingredients.</p>
+  <p class="status-line"><span class="real-badge">MEASURED</span> Application running with the trained
+  MobileNetV2 and the XGBoost regressor, in our cloud test container (CPU).</p>
+  <p>We loaded the trained MobileNetV2 into the back end and tested the full chain with automated API tests
+  (<code>tests/test_api.py</code>) on three images taken from the dataset (Fig.&nbsp;1): a fresh apple, a rotten
+  banana and a mouldy orange. The CNN labelled all three correctly. Over 20 requests, a complete
+  <code>/api/analyze</code> call (image decoding, CNN, regression, ranking) took a median of 88&nbsp;ms
+  (73&ndash;108&nbsp;ms) in that container; we did not measure it on a laptop or phone.</p>
+  <p>The test also revealed a weakness of the chain. For the banana and the orange, which the CNN classified as
+  spoiled with <i>P</i>(fresh)&nbsp;&asymp;&nbsp;0, the regressor &ndash; trained only on simulated data &ndash; still
+  predicted 1.6 and 4.4 days of remaining shelf life (fridge, two days after purchase). Because recommending
+  a mouldy fruit is the worst possible outcome, we added the safety rule of Section&nbsp;III-D: a spoiled
+  classification always overrides the shelf-life estimate. Fig.&nbsp;10 shows the resulting interface: the
+  mouldy orange is shown as spoiled with 0&nbsp;days and a &ldquo;check / discard&rdquo; label, both spoiled
+  items are listed first in the consume-first table, and the recipe suggestions only use the fresh apple.</p>
 
   <figure class="wide">
-    <!-- SCREENSHOT SLOT (Radu): replace with the final screenshot taken with the trained CNN -->
-    <img src="assets/figures/app_screenshot_dev.png" alt="FreshSense web application: upload, result, consume-first list and recipes">
-    <figcaption>Fig. 8. FreshSense web app (development screenshot, CNN not yet loaded &ndash; demo
-    heuristic mode): (1) photo upload with storage information, (2) predicted freshness and remaining days,
-    (3) consume-first inventory, (4) recipe suggestions.</figcaption>
+    <img src="assets/figures/app_screenshot.png" alt="FreshSense web application with the trained CNN: upload, result, consume-first list and recipes">
+    <figcaption>Fig. 10. FreshSense web app with the trained MobileNetV2 loaded: (1) photo upload with storage
+    information, (2) prediction for a mouldy orange with the safety override, (3) consume-first inventory,
+    (4) recipe suggestions. The photos are dataset images, not new kitchen photos.</figcaption>
   </figure>
 </section>
 
@@ -501,7 +567,7 @@
     <li>scikit-learn [17] and XGBoost [10] &ndash; pipelines, grid search, metrics, regressors.</li>
     <li>pandas, NumPy, Matplotlib &ndash; data handling and figures.</li>
     <li>FastAPI [19], Uvicorn &ndash; REST back end; React [20] + Vite &ndash; front end.</li>
-    <li>Kaggle / Zenodo [3] and Mendeley Data [16] &ndash; datasets; Google Colab &ndash; GPU training.</li>
+    <li>Kaggle / Zenodo [3] and Mendeley Data [16] &ndash; datasets.</li>
     <li>IEEE conference template [21] &ndash; layout of this blog; GitHub &ndash; code and blog hosting.</li>
   </ul>
 </section>
@@ -511,30 +577,40 @@
   <h2>VI. Conclusion: Discussion</h2>
   <p><strong>Summary.</strong> FreshSense shows that two well-understood AI building blocks can be chained into a
   useful tool against household food waste. A transfer-learned MobileNetV2 or EfficientNetB0 recognises the fruit
-  and its freshness from one photo; an XGBoost regressor that uses this visual score together with storage
-  conditions predicts the remaining shelf life with an error below one day on our data; and a simple,
-  transparent recommender turns the predictions into actions. Regarding our research questions: (Q1) lightweight
-  CNNs are sufficient for fresh/spoiled classification on curated images and MobileNetV2 offers the best
-  speed/accuracy trade-off; (Q2) gradient boosting, and XGBoost in particular, clearly beats bagging and linear
-  models, and the CNN freshness score is one of the two most important features; (Q3) the full chain runs as a
-  responsive FastAPI&nbsp;+&nbsp;React application.</p>
+  and its freshness from one photo; an XGBoost regressor that combines a visual freshness score with storage
+  conditions predicts the remaining shelf life with an error below one day on simulated data; and a simple,
+  transparent recommender turns the predictions into actions. Regarding our research questions:
+  (Q1) on the curated test images both lightweight CNNs exceed 99&nbsp;% accuracy and are practically tied
+  (<span data-key="cnn.mobilenetv2.errors">12</span> vs. <span data-key="cnn.efficientnetb0.errors">14</span>
+  errors out of <span data-key="cnn.n_test">2&nbsp;698</span>), so the extra cost of EfficientNetB0 is not justified
+  by accuracy and we deploy MobileNetV2; (Q2) gradient boosting, and XGBoost in particular, clearly beats bagging
+  and linear models, and the visual freshness score is one of the two most important features &ndash; on
+  simulated data; (Q3) the full chain runs as a FastAPI&nbsp;+&nbsp;React application with the trained CNN, with a
+  median response time of 88&nbsp;ms per request in our test container.</p>
   <p><strong>Limitations.</strong> We want to be explicit about what our numbers do and do not show.
-  (1) The shelf-life dataset is simulated from a kinetic model, so the regression results show that the models can
-  learn realistic decay dynamics, not that they are calibrated for real kitchens. (2) The image dataset contains
-  three fruits photographed on clean backgrounds; real fridge photos contain several items, packaging and
-  poor light. (3) Freshness is treated as binary, while spoilage is gradual and food-safety risks (for example
-  invisible bacterial growth on meat or dairy) cannot be seen in a photo at all. FreshSense should therefore
-  support, not replace, human judgement and official food-safety guidance.</p>
+  (1) The near-perfect CNN scores were obtained on clean, single-fruit images from a dataset that contains
+  pre-augmented copies; they are likely optimistic for real fridge photos, and we have not measured performance
+  on an independent set of new photos. (2) The rare but most harmful error remains: a few rotten apples with small
+  or early spots were classified as fresh. (3) The shelf-life dataset is simulated from a kinetic model, so the
+  regression results show that the models can learn realistic decay dynamics, not that they are calibrated for real
+  kitchens; in our demonstration the regressor even contradicted the CNN on spoiled items, which we handle with a
+  rule rather than a better model. (4) Only three fruits are covered, freshness is binary, and food-safety risks
+  that are invisible in a photo (for example bacterial growth on meat or dairy) cannot be detected at all.
+  FreshSense should therefore support, not replace, human judgement and official food-safety guidance.</p>
   <p><strong>Future work.</strong> (i) Collect a small real dataset by photographing items daily until they
-  spoil, which provides both images with true &ldquo;days remaining&rdquo; labels and real storage records;
-  (ii) replace classification by direct regression of remaining days from the image, or by an ordinal
-  freshness scale; (iii) add object detection [15] so that one photo of a fridge shelf creates several
-  inventory items; (iv) integrate low-cost temperature/humidity sensors (IoT) instead of user-entered storage
-  conditions; (v) explain predictions with Grad-CAM [22] so that users see <em>which</em> spot looks spoiled; and
-  (vi) quantise MobileNetV2 for on-device inference.</p>
+  spoil, which provides an independent test set, images with true &ldquo;days remaining&rdquo; labels and real
+  storage records to retrain the regressor; (ii) remove near-duplicates across the train/test split and re-evaluate;
+  (iii) replace classification by an ordinal freshness scale or direct regression of remaining days from the image;
+  (iv) add object detection [15] so that one photo of a fridge shelf creates several inventory items;
+  (v) integrate low-cost temperature/humidity sensors instead of user-entered storage conditions; (vi) explain
+  predictions with Grad-CAM [22] so that users see <em>which</em> spot looks spoiled; and (vii) quantise
+  MobileNetV2 and measure on-device inference.</p>
   <p><strong>Lessons learned.</strong> Defining the interface between the two models early (the single number
-  <i>P</i>(fresh)) let the team work in parallel, and keeping pre-processing inside the saved models avoided
-  train/serve mismatches. Being honest about the origin of each number &ndash; measured, simulated or
+  <i>P</i>(fresh)) let the team work in parallel, and keeping pre-processing and augmentation inside the saved
+  models avoided train/serve mismatches. We also learned to log every hyper-parameter during training: some of
+  ours had to be read back from the saved model files, and others (batch size, first learning rate) were lost.
+  Finally, testing the complete chain, not each model alone, exposed the contradiction between the two models
+  that no single metric had shown. Being honest about the origin of each number &ndash; measured, simulated or
   placeholder &ndash; turned out to be as important as the numbers themselves.</p>
 </section>
 

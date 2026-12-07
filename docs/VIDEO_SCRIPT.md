@@ -35,13 +35,17 @@ So our question was: from one photo plus a few storage details, can AI tell you 
 
 "Thanks Sygne. My part is recognising the food and its freshness.
 
-[show `src/vision/models.py`] Training a deep network from scratch on eleven thousand images would overfit, so I used **transfer learning** from ImageNet with two lightweight backbones: **MobileNetV2**, about 2.3 million parameters, and **EfficientNetB0**, about 4 million. I replaced the top with global average pooling, dropout and a six-class softmax - fresh or rotten for each fruit. From that one output I read both the fruit and P(fresh), the sum of the three 'fresh' probabilities.
+[show Fig. 1] These are examples from the Kalluri dataset: fresh and rotten apples, bananas and oranges. Notice the black rotated borders and the little noise dots - they are already in the dataset, which tells us it contains augmented copies of the same photos. Keep that in mind for the results.
 
-[show Table III] Training has two stages: first only the new head is trained with the backbone frozen; then I unfreeze the top layers and fine-tune with a learning rate a hundred times smaller. Data augmentation - flips, rotation, zoom, contrast - plus early stopping keep overfitting under control. [Fig. 2] You can see the training and validation curves stay close, and fine-tuning gives the final gain.
+[show Section III-B / Table III] Training a deep network from scratch on eleven thousand images would overfit, so I used **transfer learning** from ImageNet with two lightweight backbones: **MobileNetV2**, 2.3 million parameters, and **EfficientNetB0**, 4.1 million. On top I added global average pooling, dropout 0.2 and a six-class softmax - fresh or rotten for each fruit - and the augmentation layers are inside the model. I trained the new head for 10 epochs with the backbone frozen, then unfroze the last 30 layers and fine-tuned for 5 epochs at a learning rate of 10 to the minus 5.
 
-[Table IV] On the test set, MobileNetV2 reaches *[accuracy]* accuracy and a macro F1 of *[F1]*, EfficientNetB0 *[accuracy / F1]*. Identifying the fruit itself is almost perfect; [Fig. 3] the remaining errors are mostly fresh-versus-rotten confusions within the same fruit, like early mould on an orange. For the user, the key number is the recall on spoiled items: *[spoiled recall]*.
+[Fig. 3] Validation accuracy is above 97 percent after the very first epoch. You can see a sharp dip in training accuracy when fine-tuning starts, but validation barely moves and it recovers quickly.
 
-Because EfficientNet is only slightly better but larger and slower, we deploy MobileNetV2 in the app. The main limitation: these photos are cleaner than a real fridge. Daphné will now show how this score feeds the shelf-life model."
+[Table IV, Fig. 4] On the 2,698 test images, MobileNetV2 makes 12 mistakes - 99.56 percent accuracy - and EfficientNetB0 makes 14, so 99.48 percent. That is a tie. On spoilage, EfficientNetB0 misses 4 spoiled fruits but gives 4 false alarms; MobileNetV2 misses 6 but gives only 1 false alarm. Bananas are perfect for both models; all errors involve apples and oranges.
+
+[Fig. 6] The errors are interesting: green oranges taken for apples, and - the dangerous case - rotten apples with only a small brown spot predicted as fresh.
+
+So we deploy MobileNetV2: same accuracy, smaller and about 1.8 times faster in our test. But honestly, 99.5 percent on clean, partly duplicated images is optimistic for a real fridge. Daphné will now show how the freshness score feeds the shelf-life model."
 
 ## Part 3 - Daphné: shelf-life regression (~2 min)
 
@@ -61,18 +65,18 @@ Because EfficientNet is only slightly better but larger and slower, we deploy Mo
 
 [show terminal] The back end is **FastAPI**: `uvicorn app.backend.main:app`. The main endpoint, `/api/analyze`, receives a photo and the storage information, runs the CNN, builds the feature vector, runs the XGBoost model and returns food, freshness, probability and remaining days. There are also endpoints for the inventory and recipes, and automated tests cover the whole flow.
 
-[switch to browser, live demo] The front end is **React**. I upload a photo of a banana, choose 'counter' and 'bought four days ago'... and get the result: the fruit, its freshness, P(fresh), and the estimated days left with an urgency label.
+[switch to browser, live demo] The front end is **React**. I upload a photo of a mouldy orange, choose 'pantry' and 'bought five days ago'... and the trained MobileNetV2 says: orange, spoiled. When we first tested this, the shelf-life model - trained on simulated data - still gave spoiled fruit a few days left, so I added a safety rule: if the image says spoiled, it's always 'check / discard' with 0 days.
 
 [scroll to 'Consume first'] Every scan goes into the inventory, sorted into buckets - check or discard, eat today, eat within three days, fresh - and then by remaining days. [scroll to recipes] The recipe recommender scores each recipe by the urgency of the ingredients it uses, so recipes that rescue the most urgent items come first, and it lists what is missing. Spoiled items are never suggested.
 
-The whole request takes well under a second on a laptop CPU, and MobileNetV2 was chosen partly so this could later run on a phone. Back to Sygne."
+A full request takes about 90 milliseconds in our test setup. Back to Sygne."
 
 ## Part 5 - Sygne: conclusion (~30 s)
 
-"To conclude: a lightweight CNN recognises freshness from a photo, XGBoost turns it into a shelf-life estimate with under one day of error on our data, and a transparent recommender turns predictions into actions. Our main limitations are the simulated shelf-life data and clean images; next steps are collecting a real daily-photo dataset, object detection for whole fridge shelves, IoT sensors and Grad-CAM explanations. Everything - code, blog and results - is in our GitHub repository. Thank you for watching!"
+"To conclude: a lightweight CNN recognises freshness from a photo, XGBoost turns it into a shelf-life estimate with under one day of error on simulated data, and a transparent recommender turns predictions into actions. Our main limitations are clean, partly duplicated images, the simulated shelf-life data, and a few rotten apples missed; next steps are collecting a real daily-photo dataset, object detection for whole fridge shelves, IoT sensors and Grad-CAM explanations. Everything - code, blog and results - is in our GitHub repository. Thank you for watching!"
 
 ---
 ### Recording tips
 - 1080p, close notifications, zoom the browser to 125 % so text is readable.
 - Record each part separately; re-record only what you need. Keep the total under 10 minutes.
-- Before recording Part 2, make sure Table IV shows **MEASURED** (not SAMPLE).
+- Table IV now shows **MEASURED** results; read the numbers from the final PDF if anything changes.

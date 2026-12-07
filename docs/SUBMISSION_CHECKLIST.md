@@ -11,32 +11,18 @@ pip install -r requirements-ml.txt -r app/backend/requirements.txt pypdf playwri
 python -m playwright install chromium
 ```
 
-## 1. Clara - real CNN run (by Dec 7, ~45 min on Colab GPU)  ⚠ required
-- [ ] Open `notebooks/clara_cnn_training_colab.ipynb` in Google Colab (GPU runtime), run all cells.
-      (Local alternative: see `data/README.md` + `python -m src.vision.train/evaluate` for both archs.)
-- [ ] Copy back `results/cnn_metrics_*.json`, `results/history_*.json`, `models/freshness_mobilenetv2.keras`
-      and `models/freshness_mobilenetv2_classes.json`.
-- [ ] `python -m src.vision.plots && python scripts/update_blog.py`
-      → Table IV must now show a green **MEASURED** badge, and Fig. 2–4 have no SAMPLE watermark.
-- [ ] Re-read Section IV-A and the Fig. 2/4 captions (marked `<!-- VERIFY -->` in index.html):
-      adjust the wording if the real results differ (e.g. which fruit is hardest).
-- [ ] Check Table I counts against the downloaded dataset.
+## 1. Clara - CNN  ✅ done (results imported on Dec 7)
+- [x] Real results in the blog (Table IV, Fig. 3–6), models in `models/`.
+- [ ] Commit the exact notebook used for the run (`notebooks/`), then remove the [MISSING] note in Section III-B.
+- [ ] Send the missing training facts so the yellow [MISSING] boxes can be filled: batch size, stage-1 learning
+      rate, validation split size, training hardware/time, train counts per class as loaded.
+- [ ] Confirm that `errors.png` (Fig. 6) comes from MobileNetV2.
 
-## 2. Daphné - regression (done, re-run optional)
-- [x] Results already measured: `results/regression_metrics.json`, Fig. 5–7, `models/shelf_life_best.joblib`.
-- [ ] Optional re-run: `python -m src.tabular.generate_dataset && python -m src.tabular.train_regression && python scripts/update_blog.py`
-      (if the best model changes, adjust the hard-coded "XGBoost" wording in Section IV-B / VI).
+## 2. Daphné - regression  ✅ done (measured on simulated data)
 
-## 3. Radu - app screenshots (after step 1)
-```bash
-cd app/frontend && npm install && npm run build && cd ../..
-uvicorn app.backend.main:app --port 8000          # open http://localhost:8000
-```
-- [ ] Banner "Demo mode" must be **gone** (the trained CNN is loaded from `models/`).
-- [ ] Upload a real fresh and a real rotten fruit photo, click "Load demo items", take a full-window screenshot.
-- [ ] Save it as `assets/figures/app_screenshot_dev.png` (overwrite) and edit the Fig. 8 caption
-      (remove "development screenshot … demo heuristic mode").
-- [ ] `python -m pytest tests -q` passes.
+## 3. Radu - app  ✅ real screenshot with the CNN is in the blog (Fig. 10)
+- [ ] Optional: replace it with a screenshot using one of your own photos.
+- [ ] `python -m pytest tests -q` passes (2 tests).
 
 ## 4. Sygne - metadata, video link, PDF
 - [ ] Fill `docs/members.json` (surnames, departments, emails; check university name) →
@@ -44,7 +30,7 @@ uvicorn app.backend.main:app --port 8000          # open http://localhost:8000
 - [ ] Record the video with `docs/VIDEO_SCRIPT.md` (< 10 min), upload to YouTube as **Unlisted**.
 - [ ] `python scripts/update_blog.py --video https://youtu.be/XXXXXXXXXXX`
 - [ ] Export the PDF: `python scripts/export_pdf.py --png` → `FreshSense_Final_Blog.pdf` must report **≥ 4 pages**
-      (currently 8). Open it and check: two columns, no yellow boxes, no SAMPLE badges, figures readable.
+      (currently 9). Open it and check: two columns, no yellow boxes, figures readable.
       Manual alternative: open `index.html` in Chrome → Ctrl/Cmd+P → Save as PDF, A4, Margins Default,
       Scale 100, **Background graphics on**.
 - [ ] Publish the blog: GitHub repo → Settings → Pages → Deploy from branch `main` / root

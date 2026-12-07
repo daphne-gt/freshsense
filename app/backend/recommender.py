@@ -9,13 +9,25 @@ RECIPES = json.loads((Path(__file__).parent / "recipes.json").read_text())
 
 def urgency(item: dict) -> dict:
     d = item["remaining_days"]
-    if item["freshness"] == "spoiled" and d < 0.5:
+    if item["freshness"] == "spoiled":          # safety first: the image says spoiled -> never "fresh"
         return {"level": "discard", "label": "Check / discard", "rank": 0}
     if d <= 1:
         return {"level": "today", "label": "Eat today", "rank": 1}
     if d <= 3:
         return {"level": "soon", "label": "Eat within 3 days", "rank": 2}
     return {"level": "ok", "label": "Fresh", "rank": 3}
+
+
+def apply_safety_override(item: dict) -> dict:
+    """If the CNN classifies the item as spoiled, show 0 days left and keep the regressor's raw value.
+
+    The shelf-life regressor was trained on simulated data; in our demo it still predicted several
+    days for items the CNN classified as spoiled, so the visual verdict takes precedence.
+    """
+    if item["freshness"] == "spoiled":
+        item["model_estimate_days"] = item["remaining_days"]
+        item["remaining_days"] = 0.0
+    return item
 
 
 def prioritise(items: list[dict]) -> list[dict]:

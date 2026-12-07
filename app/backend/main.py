@@ -19,7 +19,7 @@ from fastapi.staticfiles import StaticFiles
 
 from src.tabular.food_profiles import FOODS, PACKAGING_RATE, STORAGE_LOCATIONS
 
-from .recommender import prioritise, suggest_recipes
+from .recommender import apply_safety_override, prioritise, suggest_recipes
 from .shelf_life_service import ShelfLifeService
 from .vision_service import VisionService
 
@@ -74,6 +74,7 @@ async def analyze(image: UploadFile = File(...),
             "storage_location": storage_location, "packaging": packaging,
             "days_since_purchase": days_since_purchase, "vision_mode": vision.mode,
             "shelf_life_mode": shelf.mode, "added_at": datetime.now(timezone.utc).isoformat()}
+    apply_safety_override(item)
     if add_to_inventory:
         items = load_items(); items.append(item); save_items(items)
     return prioritise([item])[0]
@@ -107,12 +108,12 @@ def seed_demo():
                 ("strawberry", 0.6, "fridge", 3), ("orange", 0.9, "pantry", 2), ("cucumber", 0.75, "fridge", 6)]
     items = load_items()
     for food, pf, loc, d in examples:
-        items.append({"id": uuid.uuid4().hex[:8], "name": f"{food} (demo)", "food": food,
+        items.append(apply_safety_override({"id": uuid.uuid4().hex[:8], "name": f"{food} (demo)", "food": food,
                       "freshness": "fresh" if pf >= 0.5 else "spoiled", "confidence": round(max(pf, 1 - pf), 3),
                       "p_fresh": pf, "remaining_days": shelf.predict(food, pf, loc, days_since_purchase=d),
                       "storage_location": loc, "packaging": "open", "days_since_purchase": d,
                       "vision_mode": "demo-seed", "shelf_life_mode": shelf.mode,
-                      "added_at": datetime.now(timezone.utc).isoformat()})
+                      "added_at": datetime.now(timezone.utc).isoformat()}))
     save_items(items)
     return prioritise(items)
 

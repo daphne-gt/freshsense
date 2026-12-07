@@ -1,0 +1,149 @@
+{
+  "arch": "efficientnetb0",
+  "data_kind": "real",
+  "source": "Clara's Colab run, models saved 2026-12-06",
+  "separate_test_split": true,
+  "n_test": 2698,
+  "class_names": [
+    "freshapples",
+    "freshbanana",
+    "freshoranges",
+    "rottenapples",
+    "rottenbanana",
+    "rottenoranges"
+  ],
+  "accuracy": 0.9948109710896961,
+  "precision_macro": 0.9947244595242006,
+  "recall_macro": 0.9948273843674316,
+  "f1_macro": 0.9947706843742309,
+  "per_class": {
+    "freshapples": {
+      "precision": 0.992462311557789,
+      "recall": 1.0,
+      "f1": 0.9962168978562421,
+      "support": 395
+    },
+    "freshbanana": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 381
+    },
+    "freshoranges": {
+      "precision": 0.9974025974025974,
+      "recall": 0.9896907216494846,
+      "f1": 0.9935316946959898,
+      "support": 388
+    },
+    "rottenapples": {
+      "precision": 0.9933333333333333,
+      "recall": 0.9916805324459235,
+      "f1": 0.9925062447960034,
+      "support": 601
+    },
+    "rottenbanana": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 530
+    },
+    "rottenoranges": {
+      "precision": 0.9851485148514851,
+      "recall": 0.9875930521091811,
+      "f1": 0.9863692688971499,
+      "support": 403
+    }
+  },
+  "binary_spoiled": {
+    "accuracy": 0.9970348406226834,
+    "precision": 0.9973924380704041,
+    "recall": 0.9973924380704041,
+    "f1": 0.9973924380704041,
+    "spoiled_predicted_fresh": 4,
+    "fresh_predicted_spoiled": 4
+  },
+  "food_recognition_accuracy": 0.9977761304670126,
+  "n_errors": 14,
+  "n_errors_wrong_food": 6,
+  "errors": [
+    {
+      "true": "freshoranges",
+      "pred": "rottenoranges",
+      "n": 4
+    },
+    {
+      "true": "rottenapples",
+      "pred": "freshapples",
+      "n": 3
+    },
+    {
+      "true": "rottenapples",
+      "pred": "rottenoranges",
+      "n": 2
+    },
+    {
+      "true": "rottenoranges",
+      "pred": "freshoranges",
+      "n": 1
+    },
+    {
+      "true": "rottenoranges",
+      "pred": "rottenapples",
+      "n": 4
+    }
+  ],
+  "confusion_matrix": [
+    [
+      395,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      381,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      384,
+      0,
+      0,
+      4
+    ],
+    [
+      3,
+      0,
+      0,
+      596,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      530,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      4,
+      0,
+      398
+    ]
+  ],
+  "params": 4057257,
+  "latency_ms_per_image": 235.5,
+  "latency_device": "CPU (2 cores, test container)",
+  "train_time_s": null
+}

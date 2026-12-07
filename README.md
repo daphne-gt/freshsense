@@ -17,14 +17,14 @@ Predictive Food Spoilage Detection and Smart Consumption Optimization — ITE351
 | `index.html`, `style.css`, `scripts/update_blog.py`, `scripts/export_pdf.py` | Sygne | Blog, auto-injection of results/metadata/video, PDF export |
 | `results/` | all | Metrics JSON (`results/sample/` = illustrative CNN values, used only until the real run exists) |
 | `assets/figures/` | all | Figures used in the blog |
-| `models/` | all | `shelf_life_best.joblib` (trained); CNN `.keras` files are git-ignored (large) |
+| `models/` | all | `shelf_life_best.joblib`, `freshness_mobilenetv2.keras` (used by the app), `freshness_efficientnetb0.keras` |
 
 ## Status of the numbers in the blog
 | Part | Status |
 |------|--------|
 | Shelf-life regression (Table V, Fig. 5–7) | **Measured** — real run, on the *simulated* dataset (documented in Section II-B) |
-| CNN (Table IV, Fig. 2–4) | **SAMPLE placeholders** (red badge + watermark) until Clara's training run; then `python scripts/update_blog.py` |
-| App screenshot (Fig. 8) | Real screenshot of the app in demo-heuristic mode; replace once the CNN is loaded |
+| CNN (Table IV, Fig. 3–6) | **Measured** — Clara's run (models saved 6 Dec 2026), metrics recomputed from the confusion matrices by `scripts/import_clara_results.py` (raw outputs in `results/clara_run/`) |
+| App screenshot (Fig. 10) | Real screenshot with the trained MobileNetV2 loaded (dataset images used as input) |
 
 ## Quick start
 ```bash

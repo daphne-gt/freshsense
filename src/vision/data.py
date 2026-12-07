@@ -8,7 +8,7 @@ Expected layout (Kalluri "Fruits fresh and rotten for classification"):
 
 Any folder-per-class dataset works; class names are parsed by config.parse_class.
 Preprocessing: resize to 224x224, model-specific normalisation is applied *inside*
-the model (preprocess layer), augmentation (flip / rotation / zoom / contrast) is
+the model (preprocess layer), augmentation (flip / rotation / zoom / brightness) is
 applied only during training.
 """
 from __future__ import annotations
@@ -46,7 +46,7 @@ def load_splits(data_dir: str, img_size: int = config.IMG_SIZE, batch: int = con
 def augmentation() -> tf.keras.Sequential:
     return tf.keras.Sequential([
         tf.keras.layers.RandomFlip("horizontal"),
-        tf.keras.layers.RandomRotation(0.08),
+        tf.keras.layers.RandomRotation(0.1),
         tf.keras.layers.RandomZoom(0.1),
-        tf.keras.layers.RandomContrast(0.15),
+        tf.keras.layers.RandomBrightness(0.1),
     ], name="augmentation")

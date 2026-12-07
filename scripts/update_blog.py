@@ -32,7 +32,7 @@ def pct(x):
 
 def todo(text: str) -> str:
     t = html.escape(text)
-    return f'<span class="todo">{t}</span>' if "[" in text else t
+    return f'<span class="todo">{t}</span>' if "[TO FILL" in text else t
 
 
 def replace_block(doc: str, name: str, content: str) -> str:
@@ -55,7 +55,7 @@ def members_block(meta: dict) -> str:
 def video_block(url: str) -> str:
     if not url:
         return ('  <div class="video">\n    <p><strong>Video presentation &amp; demo (YouTube, unlisted):</strong>\n'
-                '      <a class="todo" href="https://youtu.be/VIDEO_ID">https://youtu.be/VIDEO_ID &mdash; link added after recording</a></p>\n  </div>')
+                '      <a class="todo" href="https://youtu.be/VIDEO_ID">[TO FILL: YouTube link]</a></p>\n  </div>')
     m = re.search(r"(?:youtu\.be/|v=|embed/|shorts/)([\w-]{11})", url)
     embed = (f'\n    <iframe src="https://www.youtube.com/embed/{m.group(1)}" title="FreshSense video" '
              f'allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>') if m else ""
@@ -86,49 +86,66 @@ def cnn_values_and_table(runs: dict, kind: str):
     v = {}
     if not runs:
         return v, '  <p class="status-line">No CNN results yet.</p>'
-    best = max(runs, key=lambda a: runs[a]["f1_macro"])
+    p2 = lambda x: f"{100 * x:.2f}%"  # noqa: E731
     for a, r in runs.items():
-        v[f"cnn.{a}.accuracy"] = pct(r["accuracy"])
+        b = r["binary_spoiled"]
+        v[f"cnn.{a}.accuracy"] = p2(r["accuracy"])
         v[f"cnn.{a}.f1_macro"] = f"{r['f1_macro']:.3f}"
-        v[f"cnn.{a}.latency"] = f"{r['latency_ms_per_image']:.0f}"
-    v["cnn.best.food_acc"] = pct(runs[best]["food_recognition_accuracy"])
-    v["cnn.best.spoiled_recall"] = pct(runs[best]["binary_spoiled"]["recall"])
-    if "mobilenetv2" in runs and "efficientnetb0" in runs:
+        v[f"cnn.{a}.spoiled_recall"] = p2(b["recall"])
+        v[f"cnn.{a}.food_acc"] = p2(r["food_recognition_accuracy"])
+        v[f"cnn.{a}.errors"] = str(r.get("n_errors", ""))
+        v[f"cnn.{a}.wrong_food"] = str(r.get("n_errors_wrong_food", ""))
+        v[f"cnn.{a}.fn"] = str(b.get("spoiled_predicted_fresh", ""))
+        v[f"cnn.{a}.fp"] = str(b.get("fresh_predicted_spoiled", ""))
+        v[f"cnn.{a}.params"] = f"{r['params'] / 1e6:.2f}" if r.get("params") else "[MISSING]"
+        v[f"cnn.{a}.latency"] = f"{r['latency_ms_per_image']:.0f}" if r.get("latency_ms_per_image") else "[MISSING]"
+    v["cnn.n_test"] = f"{next(iter(runs.values()))['n_test']:,}".replace(",", "&nbsp;")
+    if "mobilenetv2" in runs and "efficientnetb0" in runs and runs["mobilenetv2"].get("params"):
         v["cnn.param_ratio"] = f"{runs['efficientnetb0']['params'] / runs['mobilenetv2']['params']:.1f}"
+        if runs["mobilenetv2"].get("latency_ms_per_image"):
+            v["cnn.latency_ratio"] = f"{runs['efficientnetb0']['latency_ms_per_image'] / runs['mobilenetv2']['latency_ms_per_image']:.1f}"
     v["cnn.flag"] = {
-        "sample": '<span class="sample-badge">SAMPLE</span> The CNN numbers and Fig. 2&ndash;4 are illustrative '
-                  'placeholders that show the layout; they are replaced automatically after the real training run '
-                  '(<code>python scripts/update_blog.py</code>).',
+        "sample": '<span class="sample-badge">SAMPLE</span> The CNN numbers in this section are illustrative '
+                  'placeholders, not results of a training run.',
         "smoke": '<span class="sample-badge">SMOKE TEST</span> These numbers come from a tiny synthetic image set '
                  'used to test the code, not from the real dataset.',
-        "real": f'<span class="real-badge">MEASURED</span> Results of our training run on the Kalluri test split '
-                f'({runs[best]["n_test"]} images, {runs[best].get("device", "")}).',
+        "real": '<span class="real-badge">MEASURED</span> Real images: our training run, evaluated once on the '
+                f'Kalluri test split ({v["cnn.n_test"]} images). Latency was measured separately (see Table IV note).',
     }[kind]
 
-    rows = [("Accuracy", "accuracy", pct), ("Precision (macro)", "precision_macro", pct),
-            ("Recall (macro)", "recall_macro", pct), ("F1-score (macro)", "f1_macro", lambda x: f"{x:.3f}")]
     head = "".join(f"<th>{ARCHS[a]}</th>" for a in runs)
     body = []
 
     def row(label, getter, fmt, higher_better=True):
         vals = {a: getter(r) for a, r in runs.items()}
+        if any(x is None for x in vals.values()):
+            body.append(f"<tr><td>{label}</td>" + "".join(
+                f"<td>{fmt(x) if x is not None else '[MISSING]'}</td>" for x in vals.values()) + "</tr>")
+            return
         bestv = (max if higher_better else min)(vals.values())
         cells = "".join(f'<td class="{"best" if vals[a] == bestv and len(runs) > 1 else ""}">{fmt(vals[a])}</td>'
                         for a in runs)
         body.append(f"<tr><td>{label}</td>{cells}</tr>")
 
-    for label, k, fmt in rows:
-        row(label, lambda r, k=k: r[k], fmt)
-    row("Spoiled recall (binary)", lambda r: r["binary_spoiled"]["recall"], pct)
-    row("Spoiled F1 (binary)", lambda r: r["binary_spoiled"]["f1"], lambda x: f"{x:.3f}")
-    row("Food recognition acc.", lambda r: r["food_recognition_accuracy"], pct)
-    row("Parameters (M)", lambda r: r["params"] / 1e6, lambda x: f"{x:.2f}", higher_better=False)
-    row("Latency (ms / image)", lambda r: r["latency_ms_per_image"], lambda x: f"{x:.0f}", higher_better=False)
+    f3 = lambda x: f"{x:.3f}"  # noqa: E731
+    row("Accuracy", lambda r: r["accuracy"], p2)
+    row("Precision (macro)", lambda r: r["precision_macro"], f3)
+    row("Recall (macro)", lambda r: r["recall_macro"], f3)
+    row("F1-score (macro)", lambda r: r["f1_macro"], f3)
+    row("Misclassified images", lambda r: r.get("n_errors"), str, higher_better=False)
+    row("Spoiled recall (binary)", lambda r: r["binary_spoiled"]["recall"], p2)
+    row("Spoiled &rarr; predicted fresh", lambda r: r["binary_spoiled"].get("spoiled_predicted_fresh"), str, False)
+    row("Fresh &rarr; predicted spoiled", lambda r: r["binary_spoiled"].get("fresh_predicted_spoiled"), str, False)
+    row("Food recognition acc.", lambda r: r["food_recognition_accuracy"], p2)
+    row("Parameters (M)", lambda r: r["params"] / 1e6 if r.get("params") else None, lambda x: f"{x:.2f}", False)
+    row("CPU latency (ms/image)<sup>&dagger;</sup>", lambda r: r.get("latency_ms_per_image"), lambda x: f"{x:.0f}", False)
     badge = {"sample": " &ndash; SAMPLE VALUES", "smoke": " &ndash; SMOKE TEST", "real": ""}[kind]
-    n = next(iter(runs.values()))["n_test"]
+    dev = next(iter(runs.values())).get("latency_device") or "[MISSING: device]"
     table = (f'  <table class="ieee-table"><caption>Table IV<br><span class="sc">Test-set results of the CNN '
-             f'classifiers (n = {n}){badge}</span></caption>\n'
-             f'    <thead><tr><th>Metric</th>{head}</tr></thead>\n    <tbody>' + "".join(body) + "</tbody></table>")
+             f'classifiers (n = {v["cnn.n_test"]} real images){badge}</span></caption>\n'
+             f'    <thead><tr><th>Metric</th>{head}</tr></thead>\n    <tbody>' + "".join(body) + "</tbody></table>\n"
+             f'  <p class="status-line"><sup>&dagger;</sup>Batch of 1 image, mean of 50 calls after warm-up, measured on our '
+             f'{html.escape(dev)} &ndash; not the training hardware and not a phone; use it only to compare the two models.</p>')
     return v, table
 
 
