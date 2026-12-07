@@ -4,24 +4,24 @@
   "video_url": "",
   "members": [
     {
-      "name": "Clara [TO FILL: surname]",
-      "department": "[TO FILL: department]",
-      "email": "[TO FILL: email]"
+      "name": "Clara Soen",
+      "department": "Computer Science",
+      "email": "Clara.soen@gmail.com"
     },
     {
-      "name": "Daphné [TO FILL: surname]",
-      "department": "[TO FILL: department]",
-      "email": "[TO FILL: email]"
+      "name": "Daphné Galut",
+      "department": "Computer Science",
+      "email": "daphne.galut@gmail.com"
     },
     {
-      "name": "Radu [TO FILL: surname]",
-      "department": "[TO FILL: department]",
-      "email": "[TO FILL: email]"
+      "name": "Radu Chitescu",
+      "department": "School of Mechanical Engineering",
+      "email": "radu.chitescu@edu.devinci.fr"
     },
     {
-      "name": "Sygne [TO FILL: surname]",
-      "department": "[TO FILL: department]",
-      "email": "[TO FILL: email]"
+      "name": "Sygne Eimery",
+      "department": "Computer Science",
+      "email": "sygne.eimery@edu.ece.fr"
     }
   ]
 }
