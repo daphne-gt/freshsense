@@ -1,0 +1,27 @@
+{
+  "_help": "Replace every [TO FILL ...] value, then run: python scripts/update_blog.py (placeholders stay highlighted in yellow until replaced)",
+  "university": "Hanyang University",
+  "video_url": "",
+  "members": [
+    {
+      "name": "Clara Soen",
+      "department": "Computer Science",
+      "email": "Clara.soen@gmail.com"
+    },
+    {
+      "name": "Daphné Galut",
+      "department": "Computer Science",
+      "email": "daphne.galut@gmail.com"
+    },
+    {
+      "name": "Radu Chitescu",
+      "department": "School of Mechanical Engineering",
+      "email": "radu.chitescu@edu.devinci.fr"
+    },
+    {
+      "name": "Sygne Eimery",
+      "department": "Computer Science",
+      "email": "sygne.eimery@edu.ece.fr"
+    }
+  ]
+}

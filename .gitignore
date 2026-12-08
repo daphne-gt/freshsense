@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+app/frontend/node_modules/
+app/frontend/dist/
+app/backend/inventory.json
+data/raw/
+data/smoke/
+models/*.keras
+!models/freshness_mobilenetv2.keras
+!models/freshness_efficientnetb0.keras
+FreshSense_Final_Blog.pdf
+.DS_Store
