@@ -1,82 +1,68 @@
-# FreshSense - group video script (target 8–9 min, hard limit < 10 min)
+# FreshSense – video script (14 slides, about 9 min 46 s)
 
-Format: screen recording (blog scrolled on screen + code + live demo), each member records their own part
-with voice (OBS / Zoom / QuickTime / Clipchamp), then concatenate. ~130 spoken words ≈ 1 minute.
-Upload to YouTube as **Unlisted**, then run `python scripts/update_blog.py --video <URL>`.
+Slides: `FreshSense_Presentation.pptx` (the same text is in each slide's speaker notes).
+Full plan with demo steps, checklist and likely questions: the shared doc "FreshSense – Video Script and Slide Plan".
+Words in [brackets] are pronunciation hints: do not read them. 1,046 words at 110 words per minute.
 
-| # | Speaker | Time | On screen |
-|---|---------|------|-----------|
-| 0 | Sygne | 0:00–0:20 | Blog title block, team names |
-| 1 | Sygne | 0:20–2:20 | Section I, TOC, Section II, Fig. 1 |
-| 2 | Clara | 2:20–4:30 | Section III-B, `src/vision/`, Table IV, Fig. 2–4 |
-| 3 | Daphné | 4:30–6:40 | Section II-B equation, `src/tabular/`, Table V, Fig. 5–7 |
-| 4 | Radu | 6:40–8:40 | Live demo of the web app, Section III-D, Fig. 8 |
-| 5 | Sygne | 8:40–9:10 | Section VI, closing |
+| Speaker | Slides | Words | Time |
+| --- | --- | --- | --- |
+| Sygne | 1, 2, 3, 13, 14 | 294 | 2:41 |
+| Clara | 4, 6, 7, 8, 9 | 360 | 3:15 |
+| Daphné | 5, 10, 11 | 229 | 2:05 |
+| Radu | 12 (live demo) | 163 | 1:45 |
 
-> Numbers in *italics-brackets* must be read from the final blog (they change after the real CNN run).
+## Slide 1: FreshSense | Sygne | 0:00–0:17 | 32 words
 
----
+Hello. We are Clara, Daphné, Radu and Sygne. This is FreshSense [fresh-sense], our project for the course AI and Applications. FreshSense looks at a fruit and tells you what to eat first.
 
-## Part 1 - Sygne: introduction, data, related work (~2 min)
+## Slide 2: The problem | Sygne | 0:17–0:56 | 71 words
 
-"Hi, we are Clara, Daphné, Radu and Sygne, and this is **FreshSense**, our project for ITE351, AI and Applications.
+Let me start with the problem. In 2022, about one billion tonnes of food were wasted. This is about one fifth of all food for consumers. Around sixty percent of this waste comes from households. This number comes from the UNEP [you-nep] Food Waste Index Report. Often, people throw food away because they are not sure. Fresh fruit has no date. And a date does not show how the food was stored.
 
-Let's start with the *why*. According to UNEP's Food Waste Index Report 2024, about 1.05 billion tonnes of food were wasted in 2022, roughly one fifth of all food available to consumers, and around 60 percent of it in households. A lot of this waste comes from uncertainty: fresh produce has no date at all, and printed dates ignore how the food was actually stored. A banana on a warm counter and an apple in the fridge live on very different clocks.
+## Slide 3: Our idea | Sygne | 0:56–1:36 | 73 words
 
-So our question was: from one photo plus a few storage details, can AI tell you whether an item is still fresh, how many days it has left, and what you should eat first?
+Our idea has three steps. First, a CNN looks at a photo. A CNN is a neural network that learns from images. It says if the fruit is fresh or spoiled. Second, a regression model predicts the days left. Regression means predicting a number. Third, the app sorts your food and suggests recipes. Other studies already classify fruit freshness. We add the link to storage conditions. Now Clara will present the image data.
 
-[scroll to Fig. 1] FreshSense chains three components. A CNN recognises the fruit and outputs the probability that it is fresh. That probability, together with temperature, humidity and packaging, goes into a regression model that predicts the remaining days. A recommender then sorts the inventory and suggests recipes.
+## Slide 4: Image dataset | Clara | 1:36–2:25 | 90 words
 
-[scroll to Section II] We use two datasets. For images, the public Kalluri dataset: about thirteen thousand six hundred photos of fresh and rotten apples, bananas and oranges, with a fixed train/test split. For shelf life, no public dataset links storage conditions to remaining days, so Daphné built a simulated dataset from the Q10 temperature model used in food science - we are transparent about that throughout the blog.
+Thank you, Sygne. For the images, we use a public dataset by Kalluri [ka-loo-ree]. It has three fruits: apples, bananas and oranges. Each fruit is fresh or rotten, so we have six classes. There are about eleven thousand training images and two thousand seven hundred test images. Look at these examples. Many images have black borders or small dots. They are copies of the same photos, already changed. This is important. It can make our test score look better than it really is. Now Daphné will present the second dataset.
 
-[scroll to Section V] In related work, papers such as Palakodati et al. and Amin et al. show that transfer learning works very well for fresh/rotten classification, and Mukhiddinov et al. use YOLOv4 detection. Our contribution is combining the visual score with condition-aware shelf-life prediction. Clara, over to you."
+## Slide 5: Shelf-life dataset (simulated) | Daphné | 2:25–3:12 | 86 words
 
-## Part 2 - Clara: CNN freshness classification (~2 min)
+Thank you, Clara. For shelf life, we found no public dataset with storage conditions and days left. So we built a simulated dataset. Simulated means generated by a program, not measured. It has six thousand rows and eight kinds of fruit and vegetables. Each row has the temperature, humidity, packaging and days since purchase. The rule comes from food science. Food decays about two or three times faster for every ten degrees warmer. This is called the Q10 [kew-ten] rule. Now Clara will explain the vision model.
 
-"Thanks Sygne. My part is recognising the food and its freshness.
+## Slide 6: CNN with transfer learning | Clara | 3:12–3:57 | 83 words
 
-[show Fig. 1] These are examples from the Kalluri dataset: fresh and rotten apples, bananas and oranges. Notice the black rotated borders and the little noise dots - they are already in the dataset, which tells us it contains augmented copies of the same photos. Keep that in mind for the results.
+To train the CNN, we use transfer learning. Transfer learning means we start from a network that already learned on millions of images, called ImageNet [image-net]. We test two small networks. MobileNetV2 [mo-bile-net vee-two] has about two point three million parameters. EfficientNetB0 [ef-fish-ent-net bee-zero] has about four million. On top, we add a small layer for the six classes. Training has two stages. First, we train only the new layer for ten epochs. Then we unfreeze the last thirty layers and train five more epochs, very slowly.
 
-[show Section III-B / Table III] Training a deep network from scratch on eleven thousand images would overfit, so I used **transfer learning** from ImageNet with two lightweight backbones: **MobileNetV2**, 2.3 million parameters, and **EfficientNetB0**, 4.1 million. On top I added global average pooling, dropout 0.2 and a six-class softmax - fresh or rotten for each fruit - and the augmentation layers are inside the model. I trained the new head for 10 epochs with the backbone frozen, then unfroze the last 30 layers and fine-tuned for 5 epochs at a learning rate of 10 to the minus 5.
+## Slide 7: Two-stage training (code) | Clara | 3:57–4:20 | 43 words
 
-[Fig. 3] Validation accuracy is above 97 percent after the very first epoch. You can see a sharp dip in training accuracy when fine-tuning starts, but validation barely moves and it recovers quickly.
+Here is the code of the two stages in our notebook. First the base is frozen. Then we unfreeze the last thirty layers. We use a learning rate one hundred times smaller. Each model trained in about eleven minutes on a Colab [co-lab] GPU.
 
-[Table IV, Fig. 4] On the 2,698 test images, MobileNetV2 makes 12 mistakes - 99.56 percent accuracy - and EfficientNetB0 makes 14, so 99.48 percent. That is a tie. On spoilage, EfficientNetB0 misses 4 spoiled fruits but gives 4 false alarms; MobileNetV2 misses 6 but gives only 1 false alarm. Bananas are perfect for both models; all errors involve apples and oranges.
+## Slide 8: CNN results | Clara | 4:20–4:55 | 65 words
 
-[Fig. 6] The errors are interesting: green oranges taken for apples, and - the dangerous case - rotten apples with only a small brown spot predicted as fresh.
+Here are the results on the test images. Both models are almost perfect. MobileNetV2 makes twelve mistakes out of two thousand seven hundred images. That is about ninety-nine point six percent. EfficientNetB0 makes fourteen mistakes. So the two models are equal in practice. Look at the confusion matrix. Almost everything is on the diagonal. Bananas are always correct. All mistakes are on apples and oranges.
 
-So we deploy MobileNetV2: same accuracy, smaller and about 1.8 times faster in our test. But honestly, 99.5 percent on clean, partly duplicated images is optimistic for a real fridge. Daphné will now show how the freshness score feeds the shelf-life model."
+## Slide 9: Where the CNN fails | Clara | 4:55–5:38 | 79 words
 
-## Part 3 - Daphné: shelf-life regression (~2 min)
+Here are some mistakes. Green oranges look like apples. And some rotten apples with only one small spot are called fresh. This is the most dangerous mistake for the user. MobileNetV2 misses six spoiled fruits. EfficientNetB0 misses four, but it gives more false alarms. We choose MobileNetV2 for the app. It is smaller, faster and just as accurate. But the images are clean and partly duplicated. Real fridge photos will be harder. Now Daphné will show the shelf-life results.
 
-"Thanks Clara. My part predicts *how many days* an item has left.
+## Slide 10: Three regression models | Daphné | 5:38–6:16 | 70 words
 
-[show equation (1)] Our dataset has six thousand records of eight types of produce. Each record has the food type, storage location, temperature, humidity, packaging, ripeness, bruising, days since purchase and the visual freshness score. The target is generated with the Q10 model: the decay rate is multiplied by Q10 for every ten degrees above the food's optimal temperature, with extra effects for chilling injury, humidity, packaging and bruising, plus random noise. So, to be clear, this is simulated data - it tests whether models can learn realistic, non-linear decay.
+Thank you, Clara. We compared three tree models. Random Forest averages many decision trees. Gradient Boosting adds trees one by one to fix the errors. XGBoost [ex-gee-boost] is a faster and stronger version of boosting. XGBoost is the best. Its average error is less than one day. A simple linear model has an error of about two days. So the decay is not linear, and tree models handle this much better.
 
-[show `src/tabular/train_regression.py`] I compared **Random Forest**, **Gradient Boosting** and **XGBoost**, plus a linear baseline. Each model is a scikit-learn pipeline with one-hot encoding, tuned by grid search with 5-fold cross-validation, and evaluated on a held-out 20 percent.
+## Slide 11: What the model learns | Daphné | 6:16–6:56 | 73 words
 
-[Table V / Fig. 5] XGBoost wins with an MAE of 0.67 days, RMSE 1.38 and R² of 0.93. Gradient Boosting is close at 0.74, Random Forest 0.82, while the linear model is at 2.1 days with R² 0.65 - decay is clearly non-linear. XGBoost was also the fastest to tune.
+The errors are small for food that is almost spoiled. These are the most important items for the app. The most useful inputs are the type of food and the freshness score. I want to be clear. This data is simulated, including the freshness score. These results show that the models can learn realistic decay. They do not prove that the models work in a real kitchen. Now Radu will show the application.
 
-[Fig. 6] Errors are smallest for items close to spoiling - exactly the ones we need to rank correctly - and larger for long-life food like apples. [Fig. 7] Permutation importance shows the two most important features are the food type and Clara's visual freshness score: the image model makes the shelf-life model better. Radu will show how it all comes together."
+## Slide 12: Live demo | Radu | 6:56–8:41 | 163 words
 
-## Part 4 - Radu: application and recommendations (~2 min)
+Thank you, Daphné. Here is our application. The back end uses FastAPI [fast-ay-pee-eye] and loads the trained MobileNetV2. The front end uses React [ree-act]. First, I upload a photo of an apple. I choose the fridge and three days. I click Analyse. The app says: apple, fresh. It also shows the days left. Now I upload a rotten banana. The app says: banana, spoiled. Next, I upload a mouldy orange. I choose the pantry and five days. The result is: orange, spoiled, zero days. In our first test, the shelf-life model still gave spoiled fruit a few days. So we added a safety rule. If the photo says spoiled, the app always says check or discard. Here is the consume-first list. Spoiled food is at the top. Fresh food is at the bottom. And here are the recipe ideas. They only use the fresh apple. They never use spoiled food. One request takes about ninety milliseconds in our test setup. Now Sygne will conclude.
 
-"Thanks Daphné. I built the application that connects both models.
+## Slide 13: Limits and next steps | Sygne | 8:41–9:21 | 73 words
 
-[show terminal] The back end is **FastAPI**: `uvicorn app.backend.main:app`. The main endpoint, `/api/analyze`, receives a photo and the storage information, runs the CNN, builds the feature vector, runs the XGBoost model and returns food, freshness, probability and remaining days. There are also endpoints for the inventory and recipes, and automated tests cover the whole flow.
+Thank you, Radu. Our project has limits. The images are clean, and only three fruits are covered. Freshness is only fresh or spoiled. The shelf-life data is simulated. And some dangers, like bacteria, cannot be seen on a photo. In the future, we want to photograph real food every day until it spoils. This will give real test data. We also want to detect many items in one photo, and add temperature sensors.
 
-[switch to browser, live demo] The front end is **React**. I upload a photo of a mouldy orange, choose 'pantry' and 'bought five days ago'... and the trained MobileNetV2 says: orange, spoiled. When we first tested this, the shelf-life model - trained on simulated data - still gave spoiled fruit a few days left, so I added a safety rule: if the image says spoiled, it's always 'check / discard' with 0 days.
+## Slide 14: Conclusion | Sygne | 9:21–9:46 | 45 words
 
-[scroll to 'Consume first'] Every scan goes into the inventory, sorted into buckets - check or discard, eat today, eat within three days, fresh - and then by remaining days. [scroll to recipes] The recipe recommender scores each recipe by the urgency of the ingredients it uses, so recipes that rescue the most urgent items come first, and it lists what is missing. Spoiled items are never suggested.
-
-A full request takes about 90 milliseconds in our test setup. Back to Sygne."
-
-## Part 5 - Sygne: conclusion (~30 s)
-
-"To conclude: a lightweight CNN recognises freshness from a photo, XGBoost turns it into a shelf-life estimate with under one day of error on simulated data, and a transparent recommender turns predictions into actions. Our main limitations are clean, partly duplicated images, the simulated shelf-life data, and a few rotten apples missed; next steps are collecting a real daily-photo dataset, object detection for whole fridge shelves, IoT sensors and Grad-CAM explanations. Everything - code, blog and results - is in our GitHub repository. Thank you for watching!"
-
----
-### Recording tips
-- 1080p, close notifications, zoom the browser to 125 % so text is readable.
-- Record each part separately; re-record only what you need. Keep the total under 10 minutes.
-- Table IV now shows **MEASURED** results; read the numbers from the final PDF if anything changes.
+To conclude, FreshSense connects two AI models in one useful app. The CNN recognises fresh and spoiled fruit. The regression estimates the days left. The app tells you what to eat first. All our code and our blog are on GitHub. Thank you for watching.

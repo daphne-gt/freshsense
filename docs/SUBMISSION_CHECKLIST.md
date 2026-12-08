@@ -22,14 +22,14 @@ python -m playwright install chromium
 - [ ] `python -m pytest tests -q` passes (2 tests).
 
 ## 4. Sygne - metadata, video link, PDF
-- [ ] Fill `docs/members.json` (surnames, departments, emails; check university name) →
-      `python scripts/update_blog.py` → output must say **"No placeholders left."**
-- [ ] Record the video with `docs/VIDEO_SCRIPT.md` (< 10 min), upload to YouTube as **Unlisted**.
-- [ ] `python scripts/update_blog.py --video https://youtu.be/XXXXXXXXXXX`
+- [x] `docs/members.json` filled (names, departments, emails).
+- [ ] Record the video with `docs/VIDEO_SCRIPT.md` and `FreshSense_Presentation.pptx` (< 10 min), upload to YouTube as **Unlisted**.
+- [ ] `python scripts/update_blog.py --video https://youtu.be/XXXXXXXXXXX` → output must say **"No placeholders left."**
 - [ ] Export the PDF: `python scripts/export_pdf.py --png` → `FreshSense_Final_Blog.pdf` must report **≥ 4 pages**
       (currently 9). Open it and check: two columns, no yellow boxes, figures readable.
       Manual alternative: open `index.html` in Chrome → Ctrl/Cmd+P → Save as PDF, A4, Margins Default,
       Scale 100, **Background graphics on**.
+- [ ] Merge pull request #1 (`final-deliverables` → `main`): until then `main` still holds the old draft blog.
 - [ ] Publish the blog: GitHub repo → Settings → Pages → Deploy from branch `main` / root
       → blog at `https://daphne-gt.github.io/freshsense/`.
 

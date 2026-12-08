@@ -8,7 +8,8 @@ Sources (in results/clara_run/):
 Every derived metric is recomputed from the confusion matrix and checked against the CSV, so a
 transcription error in the matrices makes the script fail instead of silently changing the blog.
 
-    python scripts/import_clara_results.py
+    python scripts/import_clara_results.py                    # keeps the latency already recorded
+    python scripts/import_clara_results.py --measure-latency  # re-measures it on this machine
 """
 from __future__ import annotations
 
@@ -88,6 +89,11 @@ def latency_and_params(path: Path):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--measure-latency", action="store_true",
+                    help="re-measure CPU latency (machine-dependent); by default the recorded values are kept")
+    args = ap.parse_args()
     csv_rows = {r["modèle"]: r for r in csv.DictReader(open(RUN / "comparaison_modeles.csv", encoding="utf-8"))}
     for arch, cm in CM.items():
         cm = np.array(cm)
@@ -98,12 +104,17 @@ def main():
                          ("recall_macro", "recall (macro)"), ("f1_macro", "F1 (macro)")]:
             assert abs(m[key] - float(ref[col])) <= 0.0006, f"{arch} {key}: {m[key]:.4f} vs CSV {ref[col]}"
         assert abs(m["binary_spoiled"]["recall"] - float(ref["rappel 'pourri'"])) <= 0.0006, f"{arch} spoiled recall"
-        params, lat, device = latency_and_params(ROOT / "models" / f"freshness_{arch}.keras")
+        dest = ROOT / "results" / f"cnn_metrics_{arch}.json"
+        old = json.loads(dest.read_text()) if dest.exists() else {}
+        if args.measure_latency or not old.get("latency_ms_per_image"):
+            params, lat, device = latency_and_params(ROOT / "models" / f"freshness_{arch}.keras")
+        else:
+            params, lat, device = old.get("params"), old["latency_ms_per_image"], old.get("latency_device")
         out = {"arch": arch, "data_kind": "real", "source": "Clara's Colab run, models saved 2026-12-06",
                "separate_test_split": True, "n_test": int(cm.sum()), "class_names": CLASSES, **m,
                "confusion_matrix": cm.tolist(), "params": params, "latency_ms_per_image": lat,
                "latency_device": device, "train_time_s": None}
-        (ROOT / "results" / f"cnn_metrics_{arch}.json").write_text(json.dumps(out, indent=2))
+        dest.write_text(json.dumps(out, indent=2))
         print(f"{arch}: acc={m['accuracy']:.4f} F1={m['f1_macro']:.4f} spoiled recall={m['binary_spoiled']['recall']:.4f} "
               f"errors={m['n_errors']} (wrong fruit {m['n_errors_wrong_food']}) params={params} latency={lat} ms  [CSV check OK]")
 

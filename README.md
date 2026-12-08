@@ -4,7 +4,7 @@ Predictive Food Spoilage Detection and Smart Consumption Optimization — ITE351
 
 - **Blog (IEEE two-column):** `index.html` + `style.css` → GitHub Pages / PDF via `scripts/export_pdf.py`
 - **Final steps before Dec 9:** [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md)
-- **Video script:** [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)
+- **Video script (14 slides, ~9 min 46 s):** [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)
 
 ## Repository layout
 | Path | Owner | What |
@@ -15,14 +15,14 @@ Predictive Food Spoilage Detection and Smart Consumption Optimization — ITE351
 | `app/backend/` | Radu | FastAPI: `/api/analyze`, `/api/inventory`, `/api/recipes`; priority sorting + recipe recommender |
 | `app/frontend/` | Radu | React (Vite) UI: upload → freshness → days left → consume-first list → recipes |
 | `index.html`, `style.css`, `scripts/update_blog.py`, `scripts/export_pdf.py` | Sygne | Blog, auto-injection of results/metadata/video, PDF export |
-| `results/` | all | Metrics JSON (`results/sample/` = illustrative CNN values, used only until the real run exists) |
+| `results/` | all | Metrics JSON; `results/clara_run/` = raw outputs of Clara's CNN run |
 | `assets/figures/` | all | Figures used in the blog |
 | `models/` | all | `shelf_life_best.joblib`, `freshness_mobilenetv2.keras` (used by the app), `freshness_efficientnetb0.keras` |
 
 ## Status of the numbers in the blog
 | Part | Status |
 |------|--------|
-| Shelf-life regression (Table V, Fig. 5–7) | **Measured** — real run, on the *simulated* dataset (documented in Section II-B) |
+| Shelf-life regression (Table V, Fig. 7–9) | **Measured** — real run, on the *simulated* dataset (documented in Section II-B) |
 | CNN (Table IV, Fig. 3–6) | **Measured** — Clara's run (models saved 6 Dec 2026), metrics recomputed from the confusion matrices by `scripts/import_clara_results.py` (raw outputs in `results/clara_run/`) |
 | App screenshot (Fig. 10) | Real screenshot with the trained MobileNetV2 loaded (dataset images used as input) |
 
