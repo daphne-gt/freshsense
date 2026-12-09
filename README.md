@@ -2,7 +2,7 @@
 Predictive Food Spoilage Detection and Smart Consumption Optimization — ITE351 AI & Applications group project
 (Clara, Daphné, Radu, Sygne).
 
-- **Blog (IEEE two-column):** `index.html` + `style.css` → GitHub Pages / PDF via `scripts/export_pdf.py`
+- **Blog:** `index.html` + `style.css` (blog design) / `ieee.css` (IEEE two-column) → GitHub Pages / PDF via `scripts/export_pdf.py`
 - **Final steps before Dec 9:** [`docs/SUBMISSION_CHECKLIST.md`](docs/SUBMISSION_CHECKLIST.md)
 - **Video script (14 slides, ~9 min 46 s):** [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)
 
@@ -48,5 +48,6 @@ python -m pytest tests -q
 
 # Sygne - blog
 python scripts/update_blog.py [--video https://youtu.be/...]
-python scripts/export_pdf.py                  # FreshSense_Final_Blog.pdf (A4, 2 columns)
+python scripts/export_pdf.py                  # FreshSense_Final_Blog.pdf (blog design)
+python scripts/export_pdf.py --style ieee     # FreshSense_Final_Blog_IEEE.pdf (IEEE two-column)
 ```

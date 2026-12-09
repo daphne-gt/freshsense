@@ -25,7 +25,7 @@ python -m playwright install chromium
 - [x] `docs/members.json` filled (names, departments, emails).
 - [ ] Record the video with `docs/VIDEO_SCRIPT.md` and `FreshSense_Presentation.pptx` (< 10 min), upload to YouTube as **Unlisted**.
 - [ ] `python scripts/update_blog.py --video https://youtu.be/XXXXXXXXXXX` → output must say **"No placeholders left."**
-- [ ] Export the PDF: `python scripts/export_pdf.py --png` → `FreshSense_Final_Blog.pdf` must report **≥ 4 pages**
+- [ ] Export the PDF: `python scripts/export_pdf.py --png` (blog design; `--style ieee` gives the IEEE two-column version) → `FreshSense_Final_Blog.pdf` must report **≥ 4 pages**
       (currently 9). Open it and check: two columns, no yellow boxes, figures readable.
       Manual alternative: open `index.html` in Chrome → Ctrl/Cmd+P → Save as PDF, A4, Margins Default,
       Scale 100, **Background graphics on**.
