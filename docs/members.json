@@ -1,7 +1,7 @@
 {
   "_help": "Replace every [TO FILL ...] value, then run: python scripts/update_blog.py (placeholders stay highlighted in yellow until replaced)",
   "university": "Hanyang University",
-  "video_url": "",
+  "video_url": "https://youtu.be/OY7fE8dez0Q",
   "members": [
     {
       "name": "Clara Soen",
