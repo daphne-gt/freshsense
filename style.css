@@ -1,3 +1,105 @@
+/* FreshSense blog styles: SCREEN = original FreshSense blog design; PRINT/PDF = IEEE two-column. */
+/* =====================================================================
+   FreshSense blog - SCREEN design (the team's original blog style:
+   green hero, white cards, Arial). The PRINT / PDF version below keeps
+   the IEEE two-column conference format required for submission.
+   ===================================================================== */
+@media screen {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Arial, sans-serif; color: #26352d; background: #f8faf8; line-height: 1.8; font-size: 16px; }
+  a { color: #287449; }
+
+  /* top navigation (same gradient as the hero) */
+  .brandbar { display: flex; justify-content: space-between; align-items: center; padding: 22px 8%;
+    background: #102e24; color: #fff; }
+  .brandbar .logo { font-size: 27px; font-weight: bold; }
+  .brandbar .logo span { color: #9bd9a7; }
+  .brandbar-links { display: flex; gap: 22px; align-items: center; font-size: 15px; }
+  .brandbar a { color: #fff; text-decoration: none; }
+  .brandbar button { background: #a8ddb2; color: #173c29; border: 0; border-radius: 6px; padding: 9px 16px;
+    font-weight: bold; cursor: pointer; font-family: Arial, sans-serif; }
+
+  /* hero = title block */
+  .paper { margin: 0; padding: 0; }
+  .title-block { background: linear-gradient(120deg, #102e24, #286747); color: #fff; padding: 70px 8% 60px; text-align: center; }
+  .title-block h1 { font-size: clamp(30px, 4.4vw, 50px); line-height: 1.2; margin: 0 auto 14px; max-width: 900px; }
+  .subtitle { color: #a8ddb2; font-size: 13px; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; margin: 0 0 30px; }
+  .authors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 1000px; margin: 0 auto 26px; text-align: left; }
+  .author { display: flex; flex-direction: column; background: rgba(255,255,255,.08); border: 1px solid rgba(168,221,178,.35);
+    border-radius: 10px; padding: 14px 16px; font-size: 13.5px; line-height: 1.5; color: #d6e6db; word-break: break-word; }
+  .author .name { font-size: 16px; font-weight: bold; color: #fff; margin-bottom: 4px; }
+  .video { max-width: 900px; margin: 0 auto; color: #d6e6db; font-size: 15px; }
+  .video p { margin: 0; }
+  .video a { color: #a8ddb2; font-weight: bold; }
+  .video iframe { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; margin-top: 14px; }
+
+  /* content column */
+  .columns { max-width: 900px; margin: 45px auto; padding: 0 25px; }
+  .toc { background: #fff; padding: 25px; border-radius: 10px; margin-bottom: 30px; border: 1px solid #e5ebe6; }
+  .toc-title { font-size: 21px; margin: 0 0 12px; color: #26352d; text-align: left; }
+  .toc ol { padding-left: 25px; margin: 0; }
+  .toc ol ol { padding-left: 22px; font-size: 15px; }
+  .abstract { background: #edf5ee; border-left: 4px solid #43845a; padding: 20px 22px; border-radius: 0 10px 10px 0; margin-bottom: 10px; }
+  .abstract p { color: #26352d; margin: 0 0 10px; }
+  .keywords { font-size: 14px; }
+
+  section { padding: 40px 0; border-bottom: 1px solid #e2e9e3; scroll-margin-top: 20px; }
+  section.abstract { border-bottom: 0; }
+  section h2 { font-size: 30px; margin: 8px 0 20px; color: #204b35; line-height: 1.3; }
+  section h3 { font-size: 19px; margin: 26px 0 8px; color: #26352d; }
+  section p, section li { color: #56645b; }
+  section p { margin: 0 0 14px; }
+  section ul, section ol { padding-left: 25px; }
+  code { background: #e5f2e8; color: #204b35; padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+
+  /* figures and tables as white cards */
+  figure { background: #fff; border: 1px solid #e5ebe6; border-radius: 10px; padding: 18px; margin: 26px 0; text-align: center; }
+  figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
+  figure .pair { display: flex; gap: 14px; justify-content: center; }
+  figure .pair img { width: 49%; }
+  .diagram { width: 100%; height: auto; }
+  figcaption { font-size: 14px; color: #56645b; margin-top: 10px; text-align: left; line-height: 1.6; }
+  .ieee-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5ebe6; border-radius: 10px;
+    overflow: hidden; margin: 22px 0; font-size: 15px; }
+  .ieee-table caption { caption-side: top; text-align: left; font-weight: bold; color: #204b35; padding: 0 0 8px; font-size: 15px; }
+  .ieee-table caption br { display: none; }
+  .ieee-table caption .sc { font-weight: normal; color: #56645b; margin-left: 6px; }
+  .ieee-table th { background: #e5f2e8; color: #286747; text-align: left; padding: 9px 12px; }
+  .ieee-table td { padding: 8px 12px; border-top: 1px solid #edf1ee; color: #26352d; }
+  .ieee-table .best { font-weight: bold; color: #204b35; }
+  .ieee-table tr.total td { font-weight: bold; background: #f3f8f4; }
+
+  .equation { text-align: center; background: #fff; border: 1px solid #e5ebe6; border-radius: 10px; padding: 14px; position: relative; }
+  .eqno { position: absolute; right: 16px; color: #56645b; }
+  .callout { margin: 20px 0; padding: 15px; background: #edf5ee; border-left: 4px solid #43845a; color: #26352d; }
+  .status-line { font-size: 14px; font-style: italic; }
+  .sample-badge, .real-badge { display: inline-block; font-style: normal; font-weight: bold; font-size: 12px; color: #fff;
+    padding: 1px 9px; border-radius: 20px; margin-right: 6px; }
+  .sample-badge { background: #c62828; }
+  .real-badge { background: #286747; }
+  .todo { background: #fff3b0; outline: 1px dashed #d1a400; color: #5c4a00; }
+
+  .references ol { padding-left: 2.4em; list-style: none; counter-reset: ref; font-size: 15px; }
+  .references li { counter-increment: ref; position: relative; margin-bottom: 6px; }
+  .references li::before { content: "[" counter(ref) "]"; position: absolute; left: -2.4em; color: #286747; font-weight: bold; }
+
+  .site-footer { text-align: center; background: #102e24; color: #c5d7ca; padding: 40px 20px; font-size: 14px; }
+  .site-footer a { color: #9bd9a7; }
+
+  @media (max-width: 760px) {
+    .brandbar { padding: 16px 18px; }
+    .brandbar-links a { display: none; }
+    .brandbar button { padding: 7px 12px; font-size: 13px; }
+    .authors { grid-template-columns: 1fr; }
+    .title-block { padding: 45px 20px; }
+    .columns { padding: 0 18px; }
+    figure .pair { flex-direction: column; }
+    figure .pair img { width: 100%; }
+  }
+}
+
+@media print {
 /* =====================================================================
    FreshSense blog - IEEE conference style (two columns)
    - Screen: paper-like page with a brand bar; 2 columns on wide screens,
@@ -62,10 +164,7 @@ body {
   hyphens: auto;
 }
 
-@media (max-width: 760px) {
-  .paper { padding: 18px; margin: 0; }
-  .columns { column-count: 1; }
-}
+
 
 /* ---------- title block (spans both columns) ---------- */
 .title-block { text-align: center; margin-bottom: 14px; }
@@ -78,7 +177,7 @@ body {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 10px;
   margin: 8px 0 10px;
 }
-@media (max-width: 760px) { .authors { grid-template-columns: repeat(2, 1fr); } }
+
 .author { display: flex; flex-direction: column; font-size: 9pt; line-height: 1.3; }
 .author .name { font-size: 11pt; }
 
@@ -171,6 +270,8 @@ figcaption { font-size: 8pt; text-align: justify; margin-top: 3px; line-height: 
    PRINT  ->  Chrome / Edge: Ctrl+P, "Save as PDF", A4, margins "Default",
    "Background graphics" ON.  (or: bash scripts/export_pdf.sh)
    ===================================================================== */
+
+}
 @page { size: A4; margin: 17mm 14.3mm 20mm; }
 
 @media print {
@@ -187,6 +288,8 @@ figcaption { font-size: 8pt; text-align: justify; margin-top: 3px; line-height: 
   p { orphans: 2; widows: 2; }
 }
 
+@media print {
 /* two images side by side inside a wide figure */
 figure .pair { display: flex; gap: 4mm; justify-content: center; align-items: flex-start; }
 figure .pair img { width: 49%; max-width: none; margin: 0; }
+}
