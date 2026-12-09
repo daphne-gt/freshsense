@@ -13,7 +13,7 @@ python -m playwright install chromium
 
 ## 1. Clara - CNN  ✅ done (results imported on Dec 7)
 - [x] Real results in the blog (Table IV, Fig. 3–6), models in `models/`.
-- [x] Training notebook committed: `notebooks/clara_cnn_training_run.ipynb` (all facts of Table III come from it).
+- [x] Training notebook committed: `notebooks/training_finaldatas.ipynb` (all facts of Table III come from it).
 
 ## 2. Daphné - regression  ✅ done (measured on simulated data)
 
